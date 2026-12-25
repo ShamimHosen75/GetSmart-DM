@@ -1,176 +1,143 @@
-/* SIDM home page: scroll reveals, number count-up and the "How to use" demo.
-   Plain JavaScript, no libraries. The page works fully without it. */
+// Home page: the platform picker, the How to use demo, the popup preview, the
+// Windows feature list, the numbers and the "How it works" line.
 (function () {
   'use strict';
 
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var STEP_MS = 4200;
+  const $ = (id) => document.getElementById(id);
+  const all = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-  /* ---------- Scroll reveal ---------- */
-  var revealSel = [
-    '.products .product-card', '.stat-list li', '.how .section-head', '.demo',
-    'section .section-head', '.part-banner .wrap', '.cards .card', '.flow li',
-    '.shot', '.steps .step', '.use-list li', '.guide-card', '.faq details'
-  ].join(',');
+  // Marks one button of a group as chosen, for eyes (.on) and screen readers.
+  function choose(buttons, chosen) {
+    for (const b of buttons) {
+      b.classList.toggle('on', b === chosen);
+      b.setAttribute('aria-pressed', String(b === chosen));
+    }
+  }
 
-  function setupReveal() {
-    if (reduce || !('IntersectionObserver' in window)) return;
-    var items = document.querySelectorAll(revealSel);
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    items.forEach(function (el) {
-      var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
-      el.style.setProperty('--d', Math.min(sibs, 6) * 70 + 'ms');
-      el.classList.add('reveal');
-      io.observe(el);
+  // The download starts and the page moves to the install steps.
+  $('download-link').addEventListener('click', () => {
+    setTimeout(() => $('install').scrollIntoView(), 400);
+  });
+
+  // ---------- Pick where SIDM lives ----------
+
+  const stage = $('device-stage');
+  const platforms = all('.plat-tab');
+  for (const tab of platforms) {
+    tab.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      for (const t of platforms) {
+        t.classList.toggle('on', t === tab);
+        t.querySelector('button').setAttribute('aria-pressed', String(t === tab));
+      }
+      stage.dataset.active = tab.dataset.plat;
     });
   }
 
-  /* ---------- Count-up numbers ---------- */
-  function setupCounters() {
-    var nums = document.querySelectorAll('[data-count]');
-    if (reduce || !nums.length || !('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        var el = e.target;
-        var end = +el.getAttribute('data-count');
-        var suffix = el.getAttribute('data-suffix') || '';
-        if (!end) return;
-        var t0 = null;
-        function tick(t) {
-          if (t0 === null) t0 = t;
-          var k = Math.min((t - t0) / 1200, 1);
-          k = 1 - Math.pow(1 - k, 3);
-          el.textContent = Math.round(end * k).toLocaleString('en-US') + (k === 1 ? suffix : '');
-          if (k < 1) requestAnimationFrame(tick);
-        }
+  // ---------- How to use ----------
+
+  const screen = $('demo-screen');
+  const caption = $('demo-cap');
+  const tryBtn = $('demo-try');
+  const playBtn = $('demo-play');
+  const steps = all('#demo-steps .step');
+  const devices = all('[data-tab]');
+  const captions = [
+    'a video post, ready to play',
+    'the Download button appears on the video',
+    'best quality first — or audio only',
+    'saved to Downloads/SIDM/Video',
+  ];
+  const tryLabels = ['Try it: click play', 'Try it: click Download', 'Try it: pick 1080p', '↺ Watch it again'];
+  let device = 'Extension';
+  let step = 1;
+
+  function setStep(n) {
+    step = n;
+    screen.className = `demo-screen s${n}`;
+    choose(steps, steps[n - 1]);
+    const name = document.createElement('b');
+    name.textContent = device;
+    caption.replaceChildren(name, ` · ${captions[n - 1]}`);
+    tryBtn.textContent = tryLabels[n - 1];
+    playBtn.textContent = n === 1 ? '▶' : '❚❚';
+  }
+  for (const b of steps) b.addEventListener('click', () => setStep(Number(b.dataset.step)));
+  for (const b of devices) {
+    b.addEventListener('click', () => {
+      choose(devices, b);
+      device = b.dataset.tab;
+      setStep(1);
+    });
+  }
+  tryBtn.addEventListener('click', () => setStep(step >= 4 ? 1 : step + 1));
+  playBtn.addEventListener('click', () => {
+    if (step === 1) setStep(2);
+  });
+  $('demo-dl').addEventListener('click', () => {
+    if (step < 3) setStep(step + 1);
+  });
+
+  // ---------- Popup preview: light / dark ----------
+
+  const popup = $('tb-popup');
+  const popButtons = all('[data-pop]');
+  for (const b of popButtons) {
+    b.addEventListener('click', () => {
+      choose(popButtons, b);
+      const dark = b.dataset.pop === 'dark';
+      popup.className = `popup ${dark ? 'dark' : 'light'}`;
+      $('pop-light').hidden = dark;
+      $('pop-dark').hidden = !dark;
+      $('pop-cap').textContent = dark
+        ? 'The This page tab lists the media found on the site you are on.'
+        : 'Every download in one list, one click from the toolbar.';
+    });
+  }
+
+  // ---------- What the Windows program adds ----------
+
+  const features = all('[data-win]');
+  for (const b of features) {
+    b.addEventListener('click', () => {
+      choose(features, b);
+      for (const pane of all('[data-pane]')) pane.classList.toggle('on', pane.dataset.pane === b.dataset.win);
+    });
+  }
+
+  // ---------- Numbers count up once ----------
+
+  const stats = $('ed-stats');
+  if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      seen.disconnect();
+      for (const node of all('[data-count]', stats)) {
+        const end = Number(node.dataset.count);
+        const suffix = node.dataset.suffix || '';
+        let start = null;
+        const tick = (now) => {
+          if (start === null) start = now;
+          const t = Math.min(1, (now - start) / 1300);
+          const k = 1 - (1 - t) ** 3;
+          node.textContent = Math.round(end * k).toLocaleString('en-US') + (t === 1 ? suffix : '');
+          if (t < 1) requestAnimationFrame(tick);
+        };
         requestAnimationFrame(tick);
-      });
-    }, { threshold: 0.6 });
-    nums.forEach(function (n) { io.observe(n); });
+      }
+    }, { threshold: 0.35 });
+    seen.observe(stats);
   }
 
-  /* ---------- Pause decorative loops while off screen ---------- */
-  function setupPause() {
-    if (!('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { e.target.classList.toggle('paused', !e.isIntersecting); });
-    });
-    document.querySelectorAll('.hero, .marquee').forEach(function (el) { io.observe(el); });
+  // ---------- "How it works" line fills while scrolling ----------
+
+  const pipe = $('pipeline');
+  function fillPipe() {
+    const box = pipe.getBoundingClientRect();
+    const height = window.innerHeight || 800;
+    const k = Math.max(0.06, Math.min(1, (height * 0.82 - box.top) / (box.height + height * 0.35)));
+    pipe.style.setProperty('--fill', `${k * 100}%`);
   }
-
-  /* ---------- How-to demo ---------- */
-  function setupDemo(root) {
-    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
-    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
-    var current = 0;
-    var timer = null;
-    var playing = !reduce;
-    var visible = false;
-    var hovered = false;
-
-    root.classList.add('ready');
-
-    function panel() { return panels[current]; }
-
-    function go(step) {
-      var p = panel();
-      var n = p.querySelectorAll('.demo-step').length;
-      step = ((step % n) + n) % n;
-      p.setAttribute('data-step', String(step));
-      p.querySelectorAll('.demo-step').forEach(function (b, i) {
-        if (i === step) b.setAttribute('aria-current', 'step');
-        else b.removeAttribute('aria-current');
-      });
-      // restart the step bar animation
-      p.classList.remove('tick');
-      void p.offsetWidth;
-      if (running()) p.classList.add('tick');
-      schedule();
-    }
-
-    function running() { return playing && visible && !hovered && !document.hidden; }
-
-    function schedule() {
-      clearTimeout(timer);
-      root.classList.toggle('auto', running());
-      if (!running()) { panel().classList.remove('tick'); return; }
-      timer = setTimeout(function () {
-        go(+panel().getAttribute('data-step') + 1);
-      }, STEP_MS);
-    }
-
-    function select(i, focus) {
-      current = i;
-      tabs.forEach(function (t, j) {
-        var on = j === i;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        panels[j].hidden = !on;
-      });
-      if (focus) tabs[i].focus();
-      go(0);
-    }
-
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { select(i); });
-      t.addEventListener('keydown', function (e) {
-        var k = e.key;
-        var j = k === 'ArrowRight' ? i + 1 : k === 'ArrowLeft' ? i - 1 : k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : null;
-        if (j === null) return;
-        e.preventDefault();
-        select((j + tabs.length) % tabs.length, true);
-      });
-    });
-
-    panels.forEach(function (p) {
-      p.querySelectorAll('.demo-step').forEach(function (b) {
-        b.addEventListener('click', function () {
-          playing = false; // the visitor took over
-          go(+b.getAttribute('data-go'));
-        });
-      });
-      // "Try it" hot spots inside the mock: each one moves to the step it names.
-      p.querySelectorAll('[data-hot]').forEach(function (h) {
-        h.addEventListener('click', function () {
-          playing = false;
-          go(+h.getAttribute('data-hot'));
-        });
-      });
-    });
-
-    var stage = root;
-    stage.addEventListener('mouseenter', function () { hovered = true; schedule(); });
-    stage.addEventListener('mouseleave', function () { hovered = false; schedule(); });
-    document.addEventListener('visibilitychange', schedule);
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        visible = entries[0].isIntersecting;
-        if (visible) go(+panel().getAttribute('data-step'));
-        else schedule();
-      }, { threshold: 0.35 }).observe(root);
-    }
-
-    select(0);
-  }
-
-  function init() {
-    setupReveal();
-    setupCounters();
-    setupPause();
-    var demo = document.querySelector('[data-demo]');
-    if (demo) setupDemo(demo);
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  window.addEventListener('scroll', fillPipe, { passive: true });
+  fillPipe();
 })();

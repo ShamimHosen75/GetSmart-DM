@@ -137,6 +137,7 @@ function selectTab(tab, focus = false) {
     t.setAttribute('aria-selected', String(on));
     t.tabIndex = on ? 0 : -1;
     $(t.getAttribute('aria-controls')).hidden = !on;
+    $('privacy-note').hidden = $('mp3-form').hidden;
   }
   if (focus) tab.focus();
 }
@@ -228,7 +229,7 @@ function directFallback(url, message) {
     frag.append(a, ' and use your browser\'s Save option.');
   } else {
     const a = el('a', '', 'Get the free SIDM extension');
-    a.href = 'index.html#download';
+    a.href = 'index.html#install';
     frag.append(a, ' to download from your own computer.');
   }
   return frag;
@@ -298,7 +299,7 @@ function optionRow(info, option) {
   text.append(el('span', 'od-opt-label', option.label), el('span', 'od-opt-note', option.note || ''));
   const size = el('span', 'od-opt-size', option.size ? `${option.id === 'mp3' ? 'about ' : ''}${formatSize(option.size)}` : '');
   text.append(size);
-  const btn = el('button', 'btn btn-primary od-opt-btn');
+  const btn = el('button', 'btn btn-p od-opt-btn');
   btn.type = 'button';
   btn.innerHTML = `${DOWNLOAD_ICON}<span>Download</span>`;
   btn.setAttribute('aria-label', `Download ${option.label} ${option.ext.toUpperCase()}`);
@@ -389,40 +390,112 @@ const mp3Form = $('mp3-form');
 const mp3File = $('mp3-file');
 const mp3Drop = $('mp3-drop');
 const mp3Go = $('mp3-go');
+const mp3Save = $('mp3-save');
+const mp3Title = $('mp3-title');
 const mp3Status = $('mp3-status');
-const mp3Progress = $('mp3-progress');
-const mp3Bar = $('mp3-bar');
-const mp3Result = $('mp3-result');
+const mp3Percent = $('mp3-pct');
+const wave = $('wave');
+const segs = $('mp3-segs');
+const bitrates = [...document.querySelectorAll('#bitrate button')];
 const BIG_FILE = 1024 * 1024 * 1024;
+const SEGMENTS = 16;
+const PICK_TEXT = mp3Title.textContent;
 let chosen = null;
+let kbps = 192;
+let converting = false;
 let lastUrl = null;
 
-function chooseFile(file) {
-  chosen = file || null;
-  mp3Drop.classList.toggle('has-file', !!chosen);
-  $('mp3-name').textContent = chosen
-    ? `${chosen.name} (${formatSize(chosen.size)})`
-    : 'Choose an MP4 or other video file, or drop it here';
-  mp3Result.hidden = true;
-  setStatus(mp3Status, chosen && chosen.size > BIG_FILE
-    ? 'This is a big file. Converting it needs a lot of memory and may fail on some devices.'
-    : '');
+for (let i = 0; i < SEGMENTS; i += 1) segs.append(el('i'));
+for (let i = 0; i < 56; i += 1) {
+  const bar = el('i');
+  bar.style.height = `${14 + Math.round(Math.abs(Math.sin(i * 1.7)) * 44)}px`;
+  wave.append(bar);
 }
 
-mp3File.addEventListener('change', () => chooseFile(mp3File.files[0]));
+function say(message, isError = false) {
+  mp3Status.textContent = message;
+  mp3Status.classList.toggle('is-error', isError);
+}
+
+// percent = null: nothing converted yet.
+function showProgress(percent) {
+  const filled = Math.round(((percent || 0) / 100) * SEGMENTS);
+  [...segs.children].forEach((seg, i) => {
+    const last = i === filled - 1 && percent < 100;
+    seg.className = i < filled ? (last ? 'a' : 'f') : '';
+  });
+  mp3Percent.textContent = percent === null ? '' : `${Math.round(percent)}%`;
+  [...wave.children].forEach((bar, i) => {
+    if (percent !== null) bar.style.height = `${12 + Math.round(Math.abs(Math.sin(i * 1.7 + percent / 9)) * 48)}px`;
+  });
+}
+
+// Back to "ready": the Convert button shows again and the old MP3 is dropped.
+function ready() {
+  mp3Save.hidden = true;
+  mp3Go.hidden = false;
+  if (lastUrl) URL.revokeObjectURL(lastUrl);
+  lastUrl = null;
+  if (!chosen) return;
+  showProgress(null);
+  say(chosen.size > BIG_FILE
+    ? 'This is a big file. Converting it needs a lot of memory and may fail on some devices.'
+    : `Ready · ${kbps} kbps MP3`);
+}
+
+function chooseFile(file) {
+  if (converting || !file) return;
+  chosen = file;
+  mp3Title.textContent = 'Video ready to convert';
+  $('mp3-name').textContent = `▣ ${file.name} · ${formatSize(file.size)}`;
+  wave.classList.add('show');
+  $('mp3-progress').classList.add('show');
+  ready();
+}
+
+mp3File.addEventListener('change', () => {
+  chooseFile(mp3File.files[0]);
+  mp3File.value = ''; // so the same file can be picked again
+});
 
 for (const type of ['dragenter', 'dragover']) {
   mp3Drop.addEventListener(type, (e) => {
     e.preventDefault();
-    mp3Drop.classList.add('is-over');
+    mp3Drop.classList.add('over');
   });
 }
 for (const type of ['dragleave', 'drop']) {
-  mp3Drop.addEventListener(type, () => mp3Drop.classList.remove('is-over'));
+  mp3Drop.addEventListener(type, (e) => {
+    e.preventDefault();
+    mp3Drop.classList.remove('over');
+  });
 }
-mp3Drop.addEventListener('drop', (e) => {
-  e.preventDefault();
-  if (e.dataTransfer.files[0]) chooseFile(e.dataTransfer.files[0]);
+mp3Drop.addEventListener('drop', (e) => chooseFile(e.dataTransfer.files[0]));
+
+for (const b of bitrates) {
+  b.addEventListener('click', () => {
+    if (converting) return;
+    for (const x of bitrates) {
+      x.classList.toggle('on', x === b);
+      x.setAttribute('aria-pressed', String(x === b));
+    }
+    if (kbps === Number(b.dataset.br)) return;
+    kbps = Number(b.dataset.br);
+    ready();
+  });
+}
+
+// A short clip of our own, so visitors can try the converter without a file.
+$('demo-file').addEventListener('click', async () => {
+  if (converting) return;
+  try {
+    const res = await fetch('assets/demo-video.mp4');
+    if (!res.ok) throw new Error(String(res.status));
+    chooseFile(new File([await res.blob()], 'my-video.mp4', { type: 'video/mp4' }));
+  } catch {
+    $('mp3-progress').classList.add('show');
+    say('The demo file could not be loaded. Choose a video of your own instead.', true);
+  }
 });
 
 function mp3Name(name) {
@@ -477,39 +550,40 @@ function encodeMp3(audio, kbps, onProgress) {
 
 mp3Form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (converting) return;
   if (!chosen) {
-    setStatus(mp3Status, 'Choose a video file first.', true);
+    mp3Title.textContent = 'Choose a video first — or try the demo file';
+    mp3Drop.classList.add('over');
+    setTimeout(() => {
+      mp3Drop.classList.remove('over');
+      if (!chosen) mp3Title.textContent = PICK_TEXT;
+    }, 2500);
     return;
   }
-  const kbps = Number($('mp3-quality').value) || 192;
-  setBusy(mp3Go, true, 'Converting…');
-  mp3Result.hidden = true;
-  mp3Progress.hidden = false;
-  mp3Bar.parentElement.classList.add('is-indeterminate');
-  mp3Bar.style.width = '';
-  setStatus(mp3Status, 'Reading the sound from your file…');
-  const started = performance.now();
+  converting = true;
+  mp3Go.textContent = 'Converting…';
+  say('Reading the sound from your file…');
+  showProgress(2);
   try {
     const audio = await decodeAudio(chosen);
-    mp3Bar.parentElement.classList.remove('is-indeterminate');
     const blob = await encodeMp3(audio, kbps, (value) => {
-      mp3Bar.style.width = `${Math.round(value * 100)}%`;
-      setStatus(mp3Status, `Making your MP3: ${Math.floor(value * 100)}%`);
+      showProgress(Math.max(2, value * 100));
+      say(`Converting on your device · ${kbps} kbps`);
     });
-    if (lastUrl) URL.revokeObjectURL(lastUrl);
-    lastUrl = URL.createObjectURL(blob);
     const name = mp3Name(chosen.name);
-    const save = $('mp3-save');
-    save.href = lastUrl;
-    save.download = name;
-    $('mp3-out-name').textContent = name;
-    $('mp3-out-sub').textContent = `${formatSize(blob.size)} · ${formatDuration(audio.duration)} · ${kbps} kbps`;
-    mp3Result.hidden = false;
-    setStatus(mp3Status, `Done in ${Math.max(1, Math.round((performance.now() - started) / 1000))} s.`);
+    lastUrl = URL.createObjectURL(blob);
+    mp3Save.href = lastUrl;
+    mp3Save.download = name;
+    showProgress(100);
+    say(`✓ Done · ${name} · ${formatSize(blob.size)} · ${kbps} kbps`);
+    mp3Go.hidden = true;
+    mp3Save.hidden = false;
+    mp3Save.focus({ preventScroll: true });
   } catch (err) {
-    setStatus(mp3Status, err.message, true);
+    showProgress(null);
+    say(err.message, true);
   } finally {
-    mp3Progress.hidden = true;
-    setBusy(mp3Go, false, 'Convert to MP3');
+    converting = false;
+    mp3Go.textContent = '♪ Convert to MP3';
   }
 });

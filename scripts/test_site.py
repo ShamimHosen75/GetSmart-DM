@@ -3,13 +3,11 @@
 
 What it does, in order:
 
-  1. Popup screenshots: loads extension/ unpacked in Chromium, opens the real
-     popup page and saves two quantised PNGs into site/assets/
-     (popup-downloads.png light, popup-this-page.png dark). Re-run any time the
-     popup changes. Skip with --no-popup.
-  2. Page renders: index.html, privacy.html and terms.html at 1280 px and
-     390 px wide, light and dark, saved to test-results/site/ (gitignored).
+  1. Page renders: every page at 1280 px and 390 px wide, saved to test-results/site/ (gitignored).
      Fails if any page scrolls sideways at either width.
+  2. Home page with motion on: the platform picker, the How to use demo, the
+     popup preview, the Windows feature list and the 3D background work, with
+     no script errors and no requests to other sites.
   3. Links: serves site/ on a local port and requests every internal href/src
      on every page. Fails on any non-200 or a #fragment with no matching id.
      External links are listed, not fetched.
@@ -21,11 +19,10 @@ What it does, in order:
   5. HTML validation with html5validator (needs Java) if it is installed;
      otherwise skipped.
 
-Needs: pip install playwright pillow   then   python -m playwright install chromium
+Needs: pip install playwright   then   python -m playwright install chromium
        (optional) pip install html5validator
 
     python scripts/test_site.py            # everything
-    python scripts/test_site.py --no-popup # keep the current screenshots
     python scripts/test_site.py --strict   # release check: ZIP must exist
 
 Exit code 0 = all checks passed (missing ZIP allowed without --strict).
@@ -40,7 +37,6 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
 import threading
 import time
 import urllib.error
@@ -50,12 +46,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
-EXTENSION = ROOT / "extension"
 OUT = ROOT / "test-results" / "site"
 PAGES = sorted(p.name for p in SITE.glob("*.html"))  # every page, guides included
-EXTENSION_ID = "ejkhmcfjnohjikdgfgkhjficmiaoghma"  # fixed by the "key" in manifest.json
 WIDTHS = [1280, 390]
-POPUP_COLORS = 64  # palette size for the quantised screenshots
 
 # Fallback Chromium locations, used only when Playwright's own browser is missing.
 CHROMIUM_FALLBACKS = [os.environ.get("CHROMIUM_PATH", ""), "/opt/pw-browsers/chromium"]
@@ -86,70 +79,7 @@ def launch_kwargs():
 
 
 # ---------------------------------------------------------------------------
-# 1. Popup screenshots
-# ---------------------------------------------------------------------------
-
-def quantise(path):
-    try:
-        from PIL import Image
-    except ImportError:
-        report("WARN", "quantise " + path.name, "Pillow not installed, PNG left as is")
-        return
-    img = Image.open(path).convert("RGB")
-    img.quantize(colors=POPUP_COLORS, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(
-        path, optimize=True
-    )
-
-
-def capture_popup(pw, kwargs):
-    profile = tempfile.mkdtemp(prefix="gsdm-profile-")
-    ext = str(EXTENSION)
-    try:
-        ctx = pw.chromium.launch_persistent_context(
-            profile,
-            channel="chromium",  # new headless mode, which can load extensions
-            headless=True,
-            args=[f"--disable-extensions-except={ext}", f"--load-extension={ext}"],
-            viewport={"width": 400, "height": 480},
-            device_scale_factor=2,
-            locale="en-US",
-            **kwargs,
-        )
-    except Exception as exc:  # noqa: BLE001
-        report("FAIL", "popup screenshots", f"could not start Chromium with the extension: {exc}")
-        return
-    # The popup's update check asks the real website; answer it so screenshots are the same offline.
-    ctx.route("https://sidm.online/**", lambda route: route.fulfill(
-        status=200, content_type="application/json", body='{"version": "0.0.0"}'))
-    try:
-        if not ctx.service_workers:
-            ctx.wait_for_event("serviceworker", timeout=10_000)
-        shots = [
-            ("popup-downloads.png", "light", None),
-            ("popup-this-page.png", "dark", "#tab-page"),
-        ]
-        for name, scheme, click in shots:
-            page = ctx.new_page()
-            page.emulate_media(color_scheme=scheme)
-            page.goto(f"chrome-extension://{EXTENSION_ID}/popup.html")
-            page.wait_for_selector(".brand-name:not(:empty)")
-            if click:
-                page.click(click)
-            else:
-                page.click("#tab-downloads")
-            page.wait_for_timeout(200)
-            dest = SITE / "assets" / name
-            page.screenshot(path=str(dest))
-            quantise(dest)
-            report("PASS", f"popup screenshot {name}", f"{dest.stat().st_size // 1024} KB")
-            page.close()
-    finally:
-        ctx.close()
-        shutil.rmtree(profile, ignore_errors=True)
-
-
-# ---------------------------------------------------------------------------
-# 2. Page renders
+# 1. Page renders
 # ---------------------------------------------------------------------------
 
 def render_pages(pw, kwargs, base_url):
@@ -157,82 +87,92 @@ def render_pages(pw, kwargs, base_url):
     browser = pw.chromium.launch(**kwargs)
     try:
         for width in WIDTHS:
-            for scheme in ("light", "dark"):
-                # Reduced motion: full-page shots show the finished, still state (no scroll reveals).
-                ctx = browser.new_context(
-                    viewport={"width": width, "height": 900}, color_scheme=scheme, reduced_motion="reduce"
+            # Reduced motion: full-page shots show the finished, still state.
+            ctx = browser.new_context(viewport={"width": width, "height": 900}, reduced_motion="reduce")
+            page = ctx.new_page()
+            for name in PAGES:
+                page.goto(f"{base_url}/{name}")
+                page.wait_for_load_state("load")
+                stem = name.removesuffix(".html")
+                page.screenshot(path=str(OUT / f"{stem}-{width}.png"), full_page=True)
+                overflow = page.evaluate(
+                    "document.documentElement.scrollWidth - document.documentElement.clientWidth"
                 )
-                page = ctx.new_page()
-                for name in PAGES:
-                    page.goto(f"{base_url}/{name}")
-                    page.wait_for_load_state("load")
-                    stem = name.removesuffix(".html")
-                    page.screenshot(path=str(OUT / f"{stem}-{width}-{scheme}.png"), full_page=True)
-                    if scheme == "light":
-                        overflow = page.evaluate(
-                            "document.documentElement.scrollWidth - document.documentElement.clientWidth"
-                        )
-                        if overflow > 0:
-                            report("FAIL", f"no horizontal scroll {name} @{width}", f"{overflow}px too wide")
-                        else:
-                            report("PASS", f"no horizontal scroll {name} @{width}")
-                ctx.close()
+                if overflow > 0:
+                    report("FAIL", f"no horizontal scroll {name} @{width}", f"{overflow}px too wide")
+                else:
+                    report("PASS", f"no horizontal scroll {name} @{width}")
+            ctx.close()
     finally:
         browser.close()
     report("PASS", "page renders", f"saved to {OUT.relative_to(ROOT)}")
 
 
-def check_home_demo(pw, kwargs, base_url):
-    """The home page's "How to use" demo: tabs, steps, hot spots, keys, motion on."""
+# ---------------------------------------------------------------------------
+# 2. Home page with motion on
+# ---------------------------------------------------------------------------
+
+def check_home(pw, kwargs, base_url):
     browser = pw.chromium.launch(**kwargs)
     try:
         for width in WIDTHS:
             ctx = browser.new_context(viewport={"width": width, "height": 900})
             page = ctx.new_page()
-            errors = []
+            errors, outside, problems = [], [], []
             page.on("console", lambda m: m.type == "error" and errors.append(m.text))
             page.on("pageerror", lambda e: errors.append(str(e)))
+            page.on("request", lambda r: r.url.startswith(("http:", "https:"))
+                    and not r.url.startswith(base_url) and outside.append(r.url))
+
+            def expect(ok, problem):
+                if not ok:
+                    problems.append(problem)
+
             page.goto(f"{base_url}/index.html")
-            page.locator("#how").scroll_into_view_if_needed()
-            step = lambda pid: page.get_attribute(f"#{pid}", "data-step")
-            problems = []
-            if step("demo-ext") != "0":
-                problems.append("extension demo does not start at step 1")
-            page.click("#demo-ext .demo-step[data-go='2']")
-            if step("demo-ext") != "2" or page.get_attribute("#demo-ext .demo-step[data-go='2']", "aria-current") != "step":
-                problems.append("clicking step 3 did not show it")
-            if not page.is_visible("#demo-ext .mk-menu"):
-                problems.append("quality menu not visible on step 3")
-            page.click("#demo-ext .mk-menu [data-hot='3']")
-            if step("demo-ext") != "3":
-                problems.append("clicking the menu's hot spot did not move to step 4")
-            page.click("#tab-win")
-            if not page.is_hidden("#demo-ext") or page.is_hidden("#demo-win"):
-                problems.append("Windows tab did not switch panels")
-            page.focus("#tab-win")
-            page.keyboard.press("ArrowRight")
-            if page.get_attribute("#tab-and", "aria-selected") != "true" or page.evaluate("document.activeElement.id") != "tab-and":
-                problems.append("ArrowRight did not move to the Android tab")
-            page.click("#demo-and .mk-share")
-            if step("demo-and") != "1":
-                problems.append("tapping Share in the phone demo did not move on")
-            # Auto-play: back on the extension tab, untouched, it moves on by itself.
-            page.mouse.move(0, 0)
-            ctx2 = browser.new_context(viewport={"width": width, "height": 900})
-            p2 = ctx2.new_page()
-            p2.goto(f"{base_url}/index.html")
-            p2.evaluate("document.querySelector('#how').scrollIntoView()")
-            p2.mouse.move(1, 1)
-            p2.wait_for_timeout(5200)
-            if p2.get_attribute("#demo-ext", "data-step") == "0":
-                problems.append("demo did not play by itself")
-            overflow = p2.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
-            if overflow > 0:
-                problems.append(f"{overflow}px horizontal scroll with motion on")
-            ctx2.close()
-            if errors:
-                problems.append("console: " + "; ".join(errors))
-            report("FAIL" if problems else "PASS", f"home how-to demo @{width}", "; ".join(problems))
+
+            page.click("[data-plat=windows] button")
+            expect(page.get_attribute("#device-stage", "data-active") == "windows",
+                   "the platform picker did not switch to Windows")
+
+            def demo_at(step):
+                return (f"s{step}" in page.get_attribute("#demo-screen", "class").split()
+                        and page.get_attribute(f"#demo-steps [data-step='{step}']", "aria-pressed") == "true")
+
+            expect(demo_at(1), "the demo does not start at step 1")
+            page.click("#demo-play")
+            expect(demo_at(2), "Play did not move the demo to step 2")
+            page.click("#demo-dl")
+            expect(demo_at(3), "Download did not open the quality menu")
+            page.click("#demo-try")
+            expect(demo_at(4), "Try it did not move the demo to step 4")
+            page.click("#demo-steps [data-step='2']")
+            expect(demo_at(2), "clicking step 2 did not show it")
+            page.click("[data-tab=Android]")
+            expect(demo_at(1) and "Android" in page.text_content("#demo-cap"),
+                   "the Android tab did not restart the demo")
+
+            page.click("[data-pop=dark]")
+            expect(page.is_visible("#pop-dark") and page.is_hidden("#pop-light"),
+                   "the popup preview did not switch to dark")
+            for button in page.locator("[data-win]").all():
+                button.click()
+                pane = page.locator(f"[data-pane='{button.get_attribute('data-win')}']")
+                expect(pane.is_visible(), f"Windows feature {button.get_attribute('data-win')} shows nothing")
+
+            if width < 900:
+                page.evaluate("scrollTo(0, 0)")
+                page.click("#burger")
+                expect(page.locator(".mnav a").first.is_visible(), "the phone menu did not open")
+
+            try:  # loaded after the page is idle
+                page.wait_for_function("typeof window.THREE === 'object'", timeout=10_000)
+            except Exception:  # noqa: BLE001
+                problems.append("the 3D background did not load")
+            overflow = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            expect(overflow <= 0, f"{overflow}px horizontal scroll with motion on")
+            expect(not errors, "console: " + "; ".join(errors))
+            expect(not outside, "requests to other sites: " + ", ".join(outside))
+            report("FAIL" if problems else "PASS", f"home page with motion @{width}", "; ".join(problems))
             ctx.close()
     finally:
         browser.close()
@@ -387,7 +327,6 @@ def validate_html():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--no-popup", action="store_true", help="do not retake the popup screenshots")
     ap.add_argument("--strict", action="store_true", help="fail if the release ZIP is missing")
     args = ap.parse_args()
 
@@ -397,10 +336,8 @@ def main():
     server, base_url = serve()
     try:
         with sync_playwright() as pw:
-            if not args.no_popup:
-                capture_popup(pw, kwargs)
             render_pages(pw, kwargs, base_url)
-            check_home_demo(pw, kwargs, base_url)
+            check_home(pw, kwargs, base_url)
         download_href = check_download(args.strict)
         check_links(base_url, download_href)
         validate_html()
