@@ -195,7 +195,7 @@ def end_to_end(tmp):
             page.click("#tab-mp3")
             page.set_input_files("#mp3-file", str(media / "my clip.mp4"))
             page.click("#mp3-go")
-            page.wait_for_selector("#mp3-result:not([hidden]), #mp3-status.is-error", timeout=60000)
+            page.wait_for_selector("#mp3-save:not([hidden]), #mp3-status.is-error", timeout=60000)
             with page.expect_download() as dl:
                 page.click("#mp3-save")
             path = tmp / "converted.mp3"

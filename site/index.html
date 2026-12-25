@@ -2,11 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>SIDM: free download manager for Chrome, Windows and Android</title>
     <meta name="description" content="SIDM - Smart Internet Download Manager. A free browser extension for Chrome, Edge and Brave, an optional Windows desktop program for YouTube and fast downloads, and an Android app. No account, no tracking.">
-    <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#5546f5">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#07060f">
     <!-- seo:start -->
     <link rel="canonical" href="https://sidm.online/">
     <meta property="og:type" content="website">
@@ -23,979 +23,450 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
     <link rel="apple-touch-icon" href="assets/icon-128.png">
+    <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/site.css">
     <link rel="stylesheet" href="assets/home.css">
-    <script>document.documentElement.classList.add("js")</script>
+    <script src="assets/site.js" defer></script>
     <script src="assets/home.js" defer></script>
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
+    <canvas id="bg3d" aria-hidden="true"></canvas>
 
-    <header class="nav">
-      <div class="nav-bar">
-        <a class="brand" href="index.html" aria-label="SIDM home">
-          <img src="assets/icon-32.png" alt="" width="32" height="32">
-          <span class="brand-text">
-            <span class="brand-name">SIDM</span>
-            <span class="brand-sub">Smart Internet Download Manager</span>
-          </span>
+    <header class="site-head">
+      <div class="hbar">
+        <a class="logo" href="index.html" aria-label="SIDM home">
+          <span class="logo-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg></span>
+          <span><b>SIDM</b><small>Smart Internet Download Manager</small></span>
         </a>
-        <nav class="nav-main" aria-label="Main">
-          <ul class="nav-links">
-              <li><a href="#extension"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg><span>Extension</span></a></li>
-              <li><a href="#windows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Windows</span></a></li>
-              <li><a href="#android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Android</span></a></li>
-              <li><a href="online-downloader.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>MP4 to MP3</span></a></li>
-              <li><a href="guides.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides</span></a></li>
-              <li><a href="#faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/></svg><span>FAQ</span></a></li>
-          </ul>
+        <nav class="main-nav" aria-label="Main">
+          <a href="#extension">Extension</a>
+          <a href="#windows">Windows</a>
+          <a href="#android">Android</a>
+          <a href="online-downloader.html">♪ MP4 to MP3</a>
+          <a href="guides.html">Guides</a>
+          <a href="#faq">FAQ</a>
         </nav>
-        <div class="nav-end">
-          <span class="nav-free">Free</span>
-          <a class="btn btn-primary btn-small nav-cta" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download</span></a>
-          <details class="nav-menu">
-            <summary><span class="nav-menu-icon" aria-hidden="true"></span><span class="visually-hidden">Menu</span></summary>
-            <nav class="nav-menu-panel" aria-label="Menu">
-              <ul>
-                <li><a href="#extension"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg><span>Extension</span></a></li>
-                <li><a href="#windows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Windows</span></a></li>
-                <li><a href="#android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Android</span></a></li>
-                <li><a href="online-downloader.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>MP4 to MP3</span></a></li>
-                <li><a href="guides.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides</span></a></li>
-                <li><a href="#faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/></svg><span>FAQ</span></a></li>
-              </ul>
-              <p class="nav-menu-note">Free · No account · No tracking</p>
-            </nav>
-          </details>
-        </div>
+        <span class="free">FREE</span>
+        <a class="btn btn-p h-dl" href="#install">↓ Download</a>
+        <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">☰</button>
       </div>
+      <nav class="mnav" id="mnav" aria-label="Menu">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="#extension">Extension</a>
+        <a href="#windows">Windows</a>
+        <a href="#android">Android</a>
+        <a href="online-downloader.html">♪ MP4 to MP3 Converter</a>
+        <a href="guides.html">Guides</a>
+        <a href="#faq">FAQ</a>
+        <a href="#install">↓ Download SIDM</a>
+      </nav>
     </header>
 
     <main id="main">
-      <!-- Hero -->
-      <section class="hero" id="download" aria-labelledby="hero-title">
-        <div class="hero-bg" aria-hidden="true">
-          <span class="orb orb-1"></span>
-          <span class="orb orb-2"></span>
-          <span class="orb orb-3"></span>
-          <span class="drop d1"></span><span class="drop d2"></span><span class="drop d3"></span><span class="drop d4"></span><span class="drop d5"></span><span class="drop d6"></span>
-        </div>
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow"><span class="dot" aria-hidden="true"></span>SIDM - Smart Internet Download Manager</p>
-            <h1 id="hero-title">Download Smarter. Faster. <span class="accent">Better.</span></h1>
-            <p class="lede">One free download manager for your browser, your Windows PC and your Android phone. Save videos from the sites you use, speed up big files and keep every download in order. No account. No tracking.</p>
-
-            <!--
-              Release block, rewritten by scripts/release.py (Step 4) via data-release attributes:
-                data-release="extension-zip"   href -> downloads/sidm-v<version>-extension.zip (the main download)
-                data-release="version"         text -> <version> (may appear several times)
-                data-release="extension-size"    text -> e.g. "1.2 MB"
-                data-release="extension-sha256"  text -> hex SHA-256 of the ZIP
-                The optional companion downloads use companion-setup-*, companion-windows-* and companion-macos-linux-*.
-              The Mac/Linux ZIP uses the same keys with "macos-linux-" (in the FAQ).
-              Keep these attributes (and plain-text contents) when editing this block.
-            -->
-            <div class="hero-actions">
-              <a class="btn btn-primary btn-big btn-shine" id="download-link" data-release="extension-zip" href="downloads/sidm-v0.5.2-extension.zip" download>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-                Download for your computer
-              </a>
-              <a class="btn btn-ghost btn-big" href="#android">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
-                Get it for Android
-              </a>
-            </div>
-            <p class="release-meta">
-              <span>Version <span id="release-version" data-release="version">0.5.2</span></span>
-              <span>ZIP, <span id="release-size" data-release="extension-size">273 KB</span></span>
-              <span>Chrome, Edge and Brave</span>
-            </p>
-            <p class="release-hash">SHA-256: <code data-release="extension-sha256">bcc71ccbf343ffd89f9b5e0688241a0eb4d38cd4b3564a85fc9b7d41d2470f30</code></p>
-            <p class="hero-how"><a href="#how"><span class="play-dot" aria-hidden="true"></span>See how it works in 4 steps</a></p>
+      <!-- Release details, rewritten by scripts/release.py through data-release attributes:
+           version, and <file>-zip (href), <file>-size, <file>-sha256 for extension, companion-setup,
+           companion-windows, companion-macos-linux, android and android-32bit. -->
+      <section class="hero" id="download"><div class="wrap hero-grid">
+        <div>
+          <span class="pill"><i></i>SIDM · Smart Internet Download Manager</span>
+          <h1>Download<br>Smarter.<br>Faster. <span class="grad">Better.</span></h1>
+          <p class="sub">One free download manager for your <b>browser</b>, your <b>Windows PC</b> and your <b>Android phone</b>. Save videos from the sites you use, speed up big files and keep every download in order. No account. No tracking.</p>
+          <div class="cta-row">
+            <a class="btn btn-p" id="download-link" data-release="extension-zip" href="downloads/sidm-v0.5.2-extension.zip" download>↓ Download for your computer</a>
+            <a class="btn btn-g" href="#android">▣ Get it for Android</a>
           </div>
-
-          <!-- Looping demo: a video page, the SIDM button, the quality menu, then "Saved". Decorative. -->
-          <div class="hero-visual" aria-hidden="true">
-            <div class="hv-window">
-              <div class="hv-bar"><i></i><i></i><i></i><span class="hv-url">video page</span></div>
-              <div class="hv-body">
-                <div class="hv-video">
-                  <span class="hv-sun"></span><span class="hv-hill h1"></span><span class="hv-hill h2"></span>
-                  <span class="hv-play"></span>
-                  <span class="hv-track"><span></span></span>
-                  <span class="hv-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</span>
-                  <span class="hv-menu">
-                    <span class="on">Best · 1080p <em>98 MB</em></span>
-                    <span>720p <em>52 MB</em></span>
-                    <span>Audio · MP3 <em>4 MB</em></span>
-                  </span>
-                  <span class="hv-cursor"></span>
-                </div>
-                <div class="hv-lines"><span></span><span></span><span></span></div>
+          <p class="meta">Version <span id="release-version" data-release="version">0.5.2</span> · ZIP <span data-release="extension-size">273 KB</span> · Chrome, Edge and Brave</p>
+          <a class="see" href="#demo"><span class="play">▶</span> See how it works in 4 steps</a>
+          <div class="trust"><span><i></i>No account</span><span><i></i>No ads</span><span><i></i>No tracking</span><span><i></i>English &amp; বাংলা</span></div>
+        </div>
+        <div class="stage" role="group" aria-label="SIDM downloading a video at 1080p">
+          <div class="float-badge fb2"><i></i>16 connections</div>
+          <div class="browser">
+            <div class="b-top"><span class="dots"><i style="background:#ff6b6b"></i><i style="background:#ffbe50"></i><i style="background:#3ddc97"></i></span><span class="url">a video page</span><span class="speed-chip">12.4 MB/s</span></div>
+            <div class="video">
+              <span class="vplay">▶</span>
+              <a class="v-dl" href="#demo">↓ Download</a>
+              <div class="qmenu">
+                <div class="best">Best · 1080p<em>BEST</em><span>98 MB</span></div>
+                <div>720p<span>52 MB</span></div>
+                <div>Audio · MP3<span>4 MB</span></div>
               </div>
+              <div class="v-bar"><i></i></div>
             </div>
-            <div class="hv-toast">
-              <span class="hv-file"></span>
-              <span class="hv-toast-text"><b>video-1080p.mp4</b><span class="hv-prog"><span></span></span><small class="hv-state"><span class="s1">Downloading…</span><span class="s2">Saved to Downloads\SIDM</span></small></span>
-            </div>
-            <span class="hv-chip c1">16 connections</span>
-            <span class="hv-chip c2">No account</span>
-            <span class="hv-chip c3">12.4 MB/s</span>
-          </div>
-        </div>
-
-        <div class="marquee">
-          <p class="marquee-title">Works with</p>
-          <div class="marquee-track">
-            <ul>
-              <li>Facebook</li><li>Instagram</li><li>TikTok</li><li>X (Twitter)</li><li>LinkedIn</li><li>Reddit</li><li>Vimeo</li><li>Dailymotion</li><li>YouTube</li><li>1,000+ more sites</li>
-            </ul>
-            <ul aria-hidden="true">
-              <li>Facebook</li><li>Instagram</li><li>TikTok</li><li>X (Twitter)</li><li>LinkedIn</li><li>Reddit</li><li>Vimeo</li><li>Dailymotion</li><li>YouTube</li><li>1,000+ more sites</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- Numbers -->
-      <section class="stats" aria-label="SIDM in numbers">
-        <div class="wrap">
-          <ul class="stat-list">
-            <li><span class="stat-num" data-count="3">3</span><span class="stat-label">Platforms: browser, Windows, Android</span></li>
-            <li><span class="stat-num" data-count="1000" data-suffix="+">1000+</span><span class="stat-label">Video sites supported</span></li>
-            <li><span class="stat-num" data-count="16">16</span><span class="stat-label">Connections per big file</span></li>
-            <li><span class="stat-num" data-count="0">0</span><span class="stat-label">Accounts, ads or trackers</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- Product overview -->
-      <section class="products" aria-labelledby="products-title">
-        <div class="wrap">
-          <h2 id="products-title" class="visually-hidden">The SIDM products</h2>
-          <div class="product-groups">
-            <div class="product-group">
-              <p class="part-label">Part 1 · On your computer</p>
-              <ul class="product-list">
-                <li>
-                  <a class="product-card" href="#extension">
-                    <span class="card-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>
-                    </span>
-                    <span class="product-text">
-                      <span class="product-name">Chrome extension</span>
-                      <span class="product-desc">Downloads, videos and the queue, inside Chrome, Edge or Brave. The only thing most people need.</span>
-                      <span class="product-more">Learn more <span aria-hidden="true">→</span></span>
-                    </span>
-                  </a>
-                </li>
-                <li>
-                  <a class="product-card" href="#windows">
-                    <span class="card-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-                    </span>
-                    <span class="product-text">
-                      <span class="product-name">Windows desktop program</span>
-                      <span class="product-desc">An optional add-on for YouTube, sizes per quality, a folder for each video and 16-connection downloads.</span>
-                      <span class="product-more">Learn more <span aria-hidden="true">→</span></span>
-                    </span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div class="product-group">
-              <p class="part-label">Part 2 · On your phone</p>
-              <ul class="product-list">
-                <li>
-                  <a class="product-card" href="#android">
-                    <span class="card-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
-                    </span>
-                    <span class="product-text">
-                      <span class="product-name">Android app</span>
-                      <span class="product-desc">Share a video link to SIDM from any app and it lands in your Gallery. Files download fast, in the background.</span>
-                      <span class="product-more">Learn more <span aria-hidden="true">→</span></span>
-                    </span>
-                  </a>
-                </li>
-              </ul>
+            <div class="dl-card">
+              <div class="dl-row">video-1080p.mp4 <span>74 MB of 98 MB · 2s left</span></div>
+              <div class="segs" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="a"></i><i></i><i></i><i></i><i></i></div>
+              <div class="dl-sub"><span>16 streams, one file</span><b>76% · 12.4 MB/s</b></div>
             </div>
           </div>
+          <div class="float-badge fb1"><i></i>No account</div>
+          <div class="toast"><span class="tick">✓</span><span><b>Saved to Downloads/SIDM</b><small>Picture and sound joined into one MP4</small></span><span class="tbar"></span></div>
         </div>
-      </section>
+      </div></section>
 
-      <!-- How to use: interactive walkthrough -->
-      <section class="how" id="how" aria-labelledby="how-title">
-        <div class="wrap">
-          <div class="section-head">
-            <p class="kicker">How to use</p>
-            <h2 id="how-title">See it work, step by step</h2>
-            <p>Pick your device. The demo plays by itself, or click a step, or try the glowing button in the demo yourself.</p>
+      <section class="works"><div class="wrap">
+        <p>Works with</p>
+      </div><div class="ribbon" aria-hidden="true"><div class="track"><span>Facebook</span><span>Instagram</span><span>TikTok</span><span>X (Twitter)</span><span>LinkedIn</span><span>Reddit</span><span>Vimeo</span><span>Dailymotion</span><span>YouTube</span><span class="hot">1,000+ more sites</span><span>Facebook</span><span>Instagram</span><span>TikTok</span><span>X (Twitter)</span><span>LinkedIn</span><span>Reddit</span><span>Vimeo</span><span>Dailymotion</span><span>YouTube</span><span class="hot">1,000+ more sites</span></div></div><div class="ribbon rev" aria-hidden="true"><div class="track"><span class="hot">1,000+ more sites</span><span>YouTube</span><span>Dailymotion</span><span>Vimeo</span><span>Reddit</span><span>LinkedIn</span><span>X (Twitter)</span><span>TikTok</span><span>Instagram</span><span>Facebook</span><span class="hot">1,000+ more sites</span><span>YouTube</span><span>Dailymotion</span><span>Vimeo</span><span>Reddit</span><span>LinkedIn</span><span>X (Twitter)</span><span>TikTok</span><span>Instagram</span><span>Facebook</span></div></div><div class="wrap">
+        <div class="ed-head"><span class="eyebrow">Why SIDM</span><h2>One manager. <span class="grad">Every download.</span></h2></div>
+        <div class="ed-stats" id="ed-stats">
+          <div class="ed-stat"><div class="ed-cue" aria-hidden="true"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/></svg><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" opacity=".92"/></svg><svg aria-hidden="true" width="19" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div><b class="grad" data-count="3">3</b><span>Platforms: browser, Windows, Android</span></div>
+          <div class="ed-stat"><div class="ed-cue" aria-hidden="true"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#ff7ac6" stroke-width="1.9" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="#ff7ac6" stroke="none"/></svg><span class="play-dots"><i></i><i></i><i></i><i></i></span></div><b class="grad" data-count="1000" data-suffix="+">1,000+</b><span>Video sites supported</span></div>
+          <div class="ed-stat"><div class="ed-cue" aria-hidden="true"><span class="lanes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><b class="grad" data-count="16">16</b><span>Connections per big file</span></div>
+          <div class="ed-stat"><div class="ed-cue" aria-hidden="true" style="color:#3ddc97"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.6v5.2c0 4.6-2.9 8-7 10.2-4.1-2.2-7-5.6-7-10.2V5.6z"/><path d="M9 11.8l2.2 2.2L15.4 9.6"/></svg></div><b class="grad" data-count="0">0</b><span>Accounts, ads or trackers</span></div>
+        </div>
+      </div></section>
+
+      <section class="sec" style="padding-bottom:30px"><div class="wrap stage-grid">
+        <div>
+          <span class="eyebrow">One product, three homes</span>
+          <h2 style="font-size:clamp(30px,4.4vw,46px);font-weight:800;margin:14px 0 12px">Pick where SIDM lives</h2>
+          <p style="color:var(--mut);font-size:17px">Start with the extension — it is the only thing most people need. Add the rest when you want more.</p>
+          <div class="plat-tabs" role="group" aria-label="Platform">
+            <div class="plat-tab on" data-plat="extension"><span class="pn" aria-hidden="true">01</span><div><button type="button" aria-pressed="true"><b>Chrome extension</b></button><p>Part 1 · On your computer — downloads, videos and the queue, inside Chrome, Edge or Brave. The only thing most people need.</p><a class="learn" href="#extension">Learn more →</a></div></div>
+            <div class="plat-tab" data-plat="windows"><span class="pn" aria-hidden="true">02</span><div><button type="button" aria-pressed="false"><b>Windows desktop program</b></button><p>Part 1 · On your computer — an optional add-on for YouTube, sizes per quality, a folder for each video and 16-connection downloads.</p><a class="learn" href="#windows">Learn more →</a></div></div>
+            <div class="plat-tab" data-plat="android"><span class="pn" aria-hidden="true">03</span><div><button type="button" aria-pressed="false"><b>Android app</b></button><p>Part 2 · On your phone — share a video link to SIDM from any app and it lands in your Gallery. Files download fast, in the background.</p><a class="learn" href="#android">Learn more →</a></div></div>
           </div>
+        </div>
+        <div class="device-stage" id="device-stage" data-active="extension" role="group" aria-label="SIDM on browser, Windows and Android">
+          <div class="dev dev-browser">
+            <div class="b-top"><span class="dots"><i style="background:#ff6b6b"></i><i style="background:#ffbe50"></i><i style="background:#3ddc97"></i></span><span class="url">a video page</span><span class="speed-chip">12.4 MB/s</span></div>
+            <div class="vthumb"><span class="vplay">▶</span><span class="v-dl" style="position:absolute;top:12px;right:12px">↓ Download</span></div>
+            <div class="dl-row" style="margin-top:14px">video-1080p.mp4 <span>76% · 2s left</span></div>
+            <div class="segs" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="a"></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="dev dev-win">
+            <div class="b-top"><span class="dots"><i style="background:#ff6b6b"></i><i style="background:#ffbe50"></i><i style="background:#3ddc97"></i></span><span class="url">SIDM — Windows</span><span class="speed-chip">16 streams</span></div>
+            <div class="dh">big-file.zip · 16 streams</div><p class="dsub">12.4 MB/s · pause &amp; resume anytime</p>
+            <div class="segs" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="dev dev-phone"><div class="phone-mini">
+            <div class="dh">Share → SIDM</div><p class="dsub">From any app, straight to your Gallery.</p>
+            <div class="thumb"></div>
+            <div class="dh" style="font-size:13.5px">Reel saved to Gallery</div>
+            <div class="segs" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="a"></i></div>
+            <p class="dsub">Background downloads, screen locked</p>
+          </div></div>
+        </div>
+      </div></section>
 
-          <div class="demo" data-demo>
-            <div class="demo-tabs" role="tablist" aria-label="Choose a device">
-              <button type="button" role="tab" id="tab-ext" aria-controls="demo-ext" aria-selected="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>
-                Extension
-              </button>
-              <button type="button" role="tab" id="tab-win" aria-controls="demo-win" aria-selected="false" tabindex="-1">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-                Windows
-              </button>
-              <button type="button" role="tab" id="tab-and" aria-controls="demo-and" aria-selected="false" tabindex="-1">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
-                Android
-              </button>
+      <div class="stream" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1100 44" preserveAspectRatio="none"><path d="M0 6 C 380 6, 700 22, 1100 22" stroke="#8b7cff" stroke-width="2"/><path d="M0 38 C 380 38, 700 22, 1100 22" stroke="#ff7ac6" stroke-width="2" opacity=".7"/><path d="M0 22 H1100" stroke="#3ddc97" stroke-width="2" opacity=".55"/></svg></div>
+
+      <section class="sec demo-wrap" id="demo"><div class="wrap">
+        <div class="sec-head center"><span class="eyebrow">How to use</span><h2>See it work, step by step</h2><p>Pick your device. Click a step — or try the glowing button in the demo yourself.</p>
+        <div style="margin-top:26px"><div class="tabs" role="group" aria-label="Device">
+          <button type="button" class="on" aria-pressed="true" data-tab="Extension">▦ Extension</button><button type="button" aria-pressed="false" data-tab="Windows">▣ Windows</button><button type="button" aria-pressed="false" data-tab="Android">▯ Android</button>
+        </div></div></div>
+        <div class="demo-grid">
+          <div class="steps" id="demo-steps">
+            <button type="button" class="step on" aria-pressed="true" data-step="1"><span class="n">1</span><span><b>Play the video</b><span class="sp">Open the post and let it play for a few seconds. SIDM spots every quality the site has.</span></span></button>
+            <button type="button" aria-pressed="false" class="step" data-step="2"><span class="n">2</span><span><b>Click Download</b><span class="sp">A Download button appears on the video itself.</span></span></button>
+            <button type="button" aria-pressed="false" class="step" data-step="3"><span class="n">3</span><span><b>Pick a quality</b><span class="sp">Best quality comes first. Or choose a smaller one, or audio only.</span></span></button>
+            <button type="button" aria-pressed="false" class="step" data-step="4"><span class="n">4</span><span><b>It's saved</b><span class="sp">Picture and sound joined into one MP4, filed in Downloads/SIDM/Video.</span></span></button>
+          </div>
+          <div class="demo-stage">
+            <div class="demo-screen s1" id="demo-screen">
+              <button type="button" class="dplay" id="demo-play" aria-label="Play demo video">▶</button>
+              <button type="button" class="v-dl d-dl" id="demo-dl">↓ Download</button>
+              <div class="qmenu">
+                <div class="best">Best · 1080p<em>BEST</em><span>98 MB</span></div>
+                <div>720p<span>52 MB</span></div>
+                <div>Audio · MP3<span>4 MB</span></div>
+              </div>
+              <div class="demo-saved"><span class="tick" style="width:30px;height:30px;flex:none;border-radius:50%;background:rgba(61,220,151,.16);color:var(--mint);display:grid;place-items:center;font-weight:800">✓</span><span><b>Saved · video-1080p.mp4</b><small>Downloads/SIDM/Video · 98 MB</small></span></div>
             </div>
+            <div class="demo-cap"><span id="demo-cap"><b>Extension</b> · a video post, ready to play</span><button type="button" class="try" id="demo-try">Try it: click play</button></div>
+          </div>
+        </div>
+      </div></section>
 
-            <!-- Extension -->
-            <div class="demo-panel" id="demo-ext" role="tabpanel" aria-labelledby="tab-ext" data-step="0">
-              <h3 class="demo-panel-title">With the Chrome extension</h3>
-              <ol class="demo-steps">
-                <li><button type="button" class="demo-step" data-go="0"><span class="demo-num">1</span><span class="demo-txt"><b>Play the video</b><span>Open the post and let it play for a few seconds. SIDM spots every quality the site has.</span></span><span class="demo-bar"></span></button></li>
-                <li><button type="button" class="demo-step" data-go="1"><span class="demo-num">2</span><span class="demo-txt"><b>Click Download</b><span>A Download button appears on the video itself.</span></span><span class="demo-bar"></span></button></li>
-                <li><button type="button" class="demo-step" data-go="2"><span class="demo-num">3</span><span class="demo-txt"><b>Pick a quality</b><span>Best quality comes first. Or choose a smaller one, or audio only.</span></span><span class="demo-bar"></span></button></li>
-                <li><button type="button" class="demo-step" data-go="3"><span class="demo-num">4</span><span class="demo-txt"><b>It's saved</b><span>Picture and sound joined into one MP4, filed in Downloads\SIDM\Video.</span></span><span class="demo-bar"></span></button></li>
-              </ol>
-              <div class="demo-stage" aria-hidden="true">
-                <div class="mk-browser">
-                  <div class="mk-bar"><i></i><i></i><i></i><span class="mk-url">a video post</span><span class="mk-ext">S</span></div>
-                  <div class="mk-page">
-                    <div class="mk-post"><span class="mk-avatar"></span><span class="mk-line w60"></span></div>
-                    <div class="mk-video">
-                      <span class="hv-sun"></span><span class="hv-hill h1"></span><span class="hv-hill h2"></span>
-                      <span class="sc sc0 mk-bigplay" data-hot="1"></span>
-                      <span class="sc sc0 sc1 sc2 sc3 mk-track"><span></span></span>
-                      <span class="sc sc1 sc2 mk-dl" data-hot="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</span>
-                      <span class="sc sc2 mk-menu">
-                        <span class="on" data-hot="3">Best · 1080p MP4 <em>98 MB</em></span>
-                        <span>720p MP4 <em>52 MB</em></span>
-                        <span>480p MP4 <em>27 MB</em></span>
-                        <span>Audio only · MP3 <em>4 MB</em></span>
-                      </span>
-                      <span class="sc sc3 mk-saved"><span class="mk-check"></span>Saved</span>
-                    </div>
-                    <div class="mk-line w80"></div><div class="mk-line w50"></div>
+      <section class="part" id="extension"><div class="wrap">
+        <span class="eyebrow">Part 1</span><h2>On your computer</h2>
+        <p>The extension does the work in your browser. Add the desktop program on Windows when you want YouTube and the fastest file downloads.</p>
+      </div></section>
+
+      <section class="sec" style="padding-top:56px"><div class="wrap">
+        <div class="sec-head center"><span class="eyebrow">Chrome · Edge · Brave</span><h2>SIDM for Chrome</h2><p>A download manager that lives in your browser's toolbar. It catches your downloads, finds the videos on the page you are watching and saves them for you.</p></div>
+        <div class="toolbar-scene">
+          <div class="tb-window">
+            <div class="tb-bar"><span class="dots"><i style="background:#ff6b6b"></i><i style="background:#ffbe50"></i><i style="background:#3ddc97"></i></span><span class="tb-url">the site you are watching</span>
+            <span class="logo-mark tb-icon"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg></span></div>
+            <div class="tb-body">
+              <div class="tb-page">
+                <div class="tb-video" aria-hidden="true">
+                  <span class="tb-play">▶</span>
+                  <span class="tb-dlbtn">↓ Download</span>
+                  <div class="tb-qmenu"><div class="on"><b>Best · 1080p</b><span>98 MB</span></div><div><b>720p</b><span>52 MB</span></div><div><b>MP3 · audio</b><span>4 MB</span></div></div>
+                  <span class="tb-vprog"><i></i></span>
+                </div>
+                <div class="tb-vmeta"><b>A video post</b><span>SIDM spots every quality the site has</span></div>
+                <p class="annot"><span><b>One click from the toolbar</b> — every download in one list.</span></p>
+                <p class="annot"><span><b>This page tab</b> lists the media found on the site you are on.</span></p>
+              </div>
+              <div class="tb-pop-wrap">
+                <div class="pop-toggle" role="group" aria-label="Popup theme">
+                  <button type="button" class="on" aria-pressed="true" data-pop="light">☀ Light · Downloads</button><button type="button" aria-pressed="false" data-pop="dark">☾ Dark · This page</button>
+                </div>
+                <div class="popup light" id="tb-popup">
+                  <div class="pop-head"><span class="logo-mark" style="width:32px;height:32px;border-radius:9px"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg></span><span><b>SIDM</b><small>Download Smarter. Faster. Better.</small></span><span class="plus">+</span></div>
+                  <div id="pop-light">
+                    <div class="pop-tabs"><span class="on">Downloads</span><span>This page</span></div>
+                    <div class="search">⌕&nbsp; Search downloads</div>
+                    <div class="chips"><span class="on">All</span><span>Video</span><span>Music</span><span>Documents</span><span>Programs</span><span>Archives</span><span>Images</span><span>Other</span></div>
+                    <div class="pop-dl"><span class="fic">▶</span><div class="fmain"><div class="fname">video-1080p.mp4<span>76%</span></div><div class="fmeta">74 MB of 98 MB · 12.4 MB/s · 2s left</div><div class="segs" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="a"></i><i></i><i></i></div></div></div>
+                    <div class="pop-dl"><span class="fic mint">♪</span><div class="fmain"><div class="fname">song.mp3<span>✓ Saved</span></div><div class="fmeta">4 MB · Downloads/SIDM/Music</div><div class="segs done" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+                  </div>
+                  <div id="pop-dark" hidden>
+                    <div class="pop-tabs"><span>Downloads</span><span class="on">This page</span></div>
+                    <div class="pop-empty"><div class="big">▶</div><b>Nothing found on this page</b><p>Videos and audio files this page plays will be listed here.</p></div>
                   </div>
                 </div>
-                <div class="sc sc3 mk-toast">
-                  <span class="mk-file">MP4</span>
-                  <span><b>video-1080p.mp4</b><span class="mk-prog"><span></span></span><small>98 MB · Downloads\SIDM\Video</small></span>
-                </div>
-                <p class="sc sc0 mk-tip">Try it: click play</p>
-                <p class="sc sc1 mk-tip">Try it: click Download</p>
-                <p class="sc sc2 mk-tip">Try it: pick a quality</p>
-                <p class="sc sc3 mk-tip"><span data-hot="0">Play again</span></p>
-              </div>
-            </div>
-
-            <!-- Windows -->
-            <div class="demo-panel" id="demo-win" role="tabpanel" aria-labelledby="tab-win" data-step="0">
-              <h3 class="demo-panel-title">With the Windows desktop program</h3>
-              <ol class="demo-steps">
-                <li><button type="button" class="demo-step" data-go="0"><span class="demo-num">1</span><span class="demo-txt"><b>Run SIDM Setup once</b><span>In SIDM Settings click Install SIDM for Windows, then Install. No admin rights needed.</span></span><span class="demo-bar"></span></button></li>
-                <li><button type="button" class="demo-step" data-go="1"><span class="demo-num">2</span><span class="demo-txt"><b>Click Download on YouTube</b><span>The menu now shows the size of every quality before you pick.</span></span><span class="demo-bar"></span></button></li>
-                <li><button type="button" class="demo-step" data-go="2"><span class="demo-num">3</span><span class="demo-txt"><b>Choose a folder</b><span>Windows' folder window opens. The last folder is suggested next time.</span></span><span class="demo-bar"></span></button></li>
-                <li><button type="button" class="demo-step" data-go="3"><span class="demo-num">4</span><span class="demo-txt"><b>Fast, in parts</b><span>Big files come down over up to 16 connections at once.</span></span><span class="demo-bar"></span></button></li>
-              </ol>
-              <div class="demo-stage" aria-hidden="true">
-                <div class="mk-desktop">
-                  <div class="sc sc0 mk-win mk-setup">
-                    <div class="mk-win-bar"><span class="mk-logo">S</span>SIDM Setup</div>
-                    <div class="mk-win-body">
-                      <b>Install the SIDM desktop program</b>
-                      <span class="mk-line w90"></span><span class="mk-line w70"></span>
-                      <span class="mk-checkrow"><span class="mk-box"></span>Chrome, Edge and Brave</span>
-                      <span class="mk-checkrow"><span class="mk-box"></span>YouTube tools</span>
-                      <span class="mk-btn" data-hot="1">Install</span>
-                    </div>
-                  </div>
-                  <div class="sc sc1 mk-win mk-yt">
-                    <div class="mk-win-bar"><i></i><i></i><i></i><span class="mk-url">a video page</span></div>
-                    <div class="mk-video">
-                      <span class="hv-sun"></span><span class="hv-hill h1"></span><span class="hv-hill h2"></span>
-                      <span class="mk-dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</span>
-                      <span class="mk-menu mk-menu-show">
-                        <small>With the SIDM desktop program</small>
-                        <span class="on" data-hot="2">1080p <em>≈ 98 MB</em></span>
-                        <span>720p <em>≈ 52 MB</em></span>
-                        <span>Audio only <em>≈ 4 MB</em></span>
-                      </span>
-                    </div>
-                  </div>
-                  <div class="sc sc2 mk-win mk-folder">
-                    <div class="mk-win-bar">Choose a folder</div>
-                    <div class="mk-folder-body">
-                      <ul class="mk-tree"><li>Desktop</li><li>Documents</li><li class="on">Videos</li><li>Music</li></ul>
-                      <div class="mk-files"><span class="mk-dir">SIDM</span><span class="mk-dir">Trips</span><span class="mk-dir">Family</span></div>
-                    </div>
-                    <div class="mk-win-foot"><span class="mk-path">C:\Users\you\Videos</span><span class="mk-btn" data-hot="3">Select folder</span></div>
-                  </div>
-                  <div class="sc sc3 mk-win mk-parts">
-                    <div class="mk-win-bar"><span class="mk-logo">S</span>big-file.zip · 1.2 GB</div>
-                    <div class="mk-win-body">
-                      <span class="mk-speed"><b>38.6 MB/s</b> · 16 connections</span>
-                      <span class="mk-partbars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                      <span class="mk-prog mk-prog-big"><span></span></span>
-                      <span class="mk-btnrow"><span class="mk-btn ghost">Pause</span><span class="mk-btn" data-hot="0">Play again</span></span>
-                    </div>
-                  </div>
-                </div>
-                <p class="sc sc0 mk-tip">Try it: click Install</p>
-                <p class="sc sc1 mk-tip">Try it: pick 1080p</p>
-                <p class="sc sc2 mk-tip">Try it: click Select folder</p>
-                <p class="sc sc3 mk-tip">16 parts at once</p>
-              </div>
-            </div>
-
-            <!-- Android -->
-            <div class="demo-panel" id="demo-and" role="tabpanel" aria-labelledby="tab-and" data-step="0">
-              <h3 class="demo-panel-title">With the Android app</h3>
-              <ol class="demo-steps">
-                <li><button type="button" class="demo-step" data-go="0"><span class="demo-num">1</span><span class="demo-txt"><b>Tap Share on a video</b><span>In Instagram, TikTok, Facebook, YouTube, X or any app.</span></span><span class="demo-bar"></span></button></li>
-                <li><button type="button" class="demo-step" data-go="1"><span class="demo-num">2</span><span class="demo-txt"><b>Pick SIDM</b><span>Or copy the link and paste it in SIDM.</span></span><span class="demo-bar"></span></button></li>
-                <li><button type="button" class="demo-step" data-go="2"><span class="demo-num">3</span><span class="demo-txt"><b>Choose the quality</b><span>Original quality first, smaller ones, or MP3 audio.</span></span><span class="demo-bar"></span></button></li>
-                <li><button type="button" class="demo-step" data-go="3"><span class="demo-num">4</span><span class="demo-txt"><b>Find it in your Gallery</b><span>It downloads in the background and lands in Downloads/SIDM.</span></span><span class="demo-bar"></span></button></li>
-              </ol>
-              <div class="demo-stage" aria-hidden="true">
-                <div class="mk-phone">
-                  <div class="mk-notch"></div>
-                  <div class="mk-screen">
-                    <div class="mk-reel">
-                      <span class="hv-sun"></span><span class="hv-hill h1"></span><span class="hv-hill h2"></span>
-                      <span class="mk-side"><i></i><i></i><i class="sc sc0 mk-share" data-hot="1"></i></span>
-                    </div>
-                    <div class="sc sc1 mk-sheet">
-                      <span class="mk-grab"></span>
-                      <b>Share to</b>
-                      <span class="mk-apps"><span><i></i>Messages</span><span><i></i>Copy link</span><span class="on" data-hot="2"><i class="sidm">S</i>SIDM</span><span><i></i>More</span></span>
-                    </div>
-                    <div class="sc sc2 mk-sheet">
-                      <span class="mk-grab"></span>
-                      <b>Download video</b>
-                      <span class="mk-opt on">Original · 1080p <em>64 MB</em></span>
-                      <span class="mk-opt">720p <em>31 MB</em></span>
-                      <span class="mk-opt">Audio · MP3 <em>3 MB</em></span>
-                      <span class="mk-btn wide" data-hot="3">Download</span>
-                    </div>
-                    <div class="sc sc3 mk-gallery">
-                      <span class="mk-notif"><i class="sidm">S</i><span><b>Downloaded</b><small>video-1080p.mp4 · tap to open</small></span></span>
-                      <span class="mk-grid"><i class="new"></i><i></i><i></i><i></i><i></i><i></i></span>
-                      <span class="mk-btn wide" data-hot="0">Play again</span>
-                    </div>
-                  </div>
-                </div>
-                <p class="sc sc0 mk-tip">Try it: tap Share</p>
-                <p class="sc sc1 mk-tip">Try it: tap SIDM</p>
-                <p class="sc sc2 mk-tip">Try it: tap Download</p>
-                <p class="sc sc3 mk-tip">Saved to your Gallery</p>
+                <p class="pop-cap" id="pop-cap">Every download in one list, one click from the toolbar.</p>
               </div>
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- ================= Part 1 ================= -->
-      <div class="part-banner" id="computer">
-        <div class="wrap">
-          <p class="part-label">Part 1</p>
-          <h2 class="part-title">On your computer</h2>
-          <p>The extension does the work in your browser. Add the desktop program on Windows when you want YouTube and the fastest file downloads.</p>
+        <h3 style="font-size:26px;margin:72px 0 30px">How it works</h3>
+        <div class="pipeline" id="pipeline">
+          <div class="pipe-line"><i></i></div><span class="pipe-packet"></span><span class="pipe-packet p2"></span><span class="pipe-packet p3"></span>
+          <div class="pipe-node"><span class="node-dot">01</span><h3>It watches the page</h3><p>When a video plays, SIDM reads the streams the player loads and the video list in the page's own data, so it knows every quality the site has.</p></div>
+          <div class="pipe-node"><span class="node-dot">02</span><h3>It saves in the browser</h3><p>It fetches the video pieces six at a time and joins picture and sound into one MP4, right in the browser. No extra software.</p>
+            <div class="merge-viz"><span class="lane"><small>Picture</small><span class="bar" style="display:block"><i style="width:82%;background:linear-gradient(90deg,#8b7cff,#ff7ac6)"></i></span></span><span class="join">+</span><span class="lane"><small>Sound</small><span class="bar" style="display:block"><i style="width:64%;background:linear-gradient(90deg,#3ddc97,#8b7cff)"></i></span></span><span class="join">=</span><span class="folder-chips" style="margin:0"><span>one MP4</span></span></div></div>
+          <div class="pipe-node"><span class="node-dot">03</span><h3>It files everything</h3><p>Every download goes to <span class="mono">Downloads/SIDM</span>, sorted into folders, and shows up in the popup and the manager.</p>
+            <div class="folder-chips"><span>📁 Video</span><span>📁 Music</span><span>📁 Documents</span><span>📁 Images</span></div></div>
         </div>
-      </div>
 
-      <!-- Extension -->
-      <section id="extension" aria-labelledby="extension-title">
-        <div class="wrap">
-          <div class="section-head">
-            <p class="kicker">Chrome · Edge · Brave</p>
-            <h2 id="extension-title">SIDM for Chrome</h2>
-            <p>A download manager that lives in your browser's toolbar. It catches your downloads, finds the videos on the page you are watching and saves them for you.</p>
+        <h3 style="font-size:26px;margin:64px 0 22px">What it does</h3>
+        <div class="grid3" id="feat-grid">
+          <article class="card feat"><div class="visual" aria-hidden="true"><div class="pillrow"><span>↓ Download</span><span>1080p</span><span>720p</span><span>MP3</span></div></div><h3>Download button on videos</h3><p>A Download button appears over videos on Facebook, X, LinkedIn, Instagram, Reddit and many other sites. Highest quality first, or pick a smaller one or audio only.</p></article>
+          <article class="card feat"><div class="visual" aria-hidden="true"><div class="pillrow"><span>Video</span><span>Music</span><span>Documents</span><span>Images</span></div></div><h3>Organised downloads</h3><p>Files land in folders by type, so your Downloads folder stays tidy without you lifting a finger.</p></article>
+          <article class="card feat"><div class="visual" aria-hidden="true"><div class="r"><span>12.4 MB/s</span><span class="bar"><i style="width:76%"></i></span></div><div class="r"><span>2s left</span><span class="bar"><i style="width:88%"></i></span></div></div><h3>Progress window</h3><p>Size, speed and time left for each download, with pause, resume, cancel, a speed limit and what to do when it finishes.</p></article>
+          <article class="card feat"><div class="visual" aria-hidden="true"><div class="r"><span>Video</span><span class="bar"><i style="width:100%"></i></span></div><div class="r"><span>Programs</span><span class="bar"><i style="width:64%"></i></span></div></div><h3>Download manager</h3><p>A full page with categories, a sortable list, start and stop for the queue, and a status bar. Select many rows and act on them at once.</p></article>
+          <article class="card feat"><div class="visual" aria-hidden="true"><div class="pillrow"><span>Queue</span><span>⏰ 02:00</span><span>Speed cap</span></div></div><h3>Queue and scheduler</h3><p>Line up big files, start the queue at a set time on chosen days, cap the speed, and get a notification or close the browser when it is done.</p></article>
+          <article class="card feat"><div class="visual" aria-hidden="true"><div class="pillrow"><span>.mp4 ×24</span><span>.pdf ×8</span><span>.zip ×3</span></div></div><h3>Link grabber</h3><p>Collect every file link on a page, filter by name or type, tick the ones you want and download them in one go.</p></article>
+          <article class="card feat"><div class="visual" aria-hidden="true"><div class="r"><span>This page</span><span class="bar"><i style="width:58%"></i></span></div><div class="pillrow"><span>▶ 3 videos found</span></div></div><h3>Media detection</h3><p>When a page plays a video or audio stream, SIDM notices and lists it in the popup's This page tab, ready to save.</p></article>
+          <article class="card feat"><div class="visual" aria-hidden="true"><div class="pillrow"><span>English</span><span>বাংলা</span><span>☀ Light</span><span>☾ Dark</span></div></div><h3>English and বাংলা</h3><p>Switch language and light or dark theme in Settings at any time. It follows your system by default.</p></article>
+          <article class="card feat"><div class="visual" aria-hidden="true"><div class="pillrow"><span>✓ No account</span><span>✓ No analytics</span><span>✓ No ads</span></div></div><h3>Private by design</h3><p>No account, no analytics, no ads. Your settings, queue and history stay on your PC.</p></article>
+        </div>
+
+        <div class="two" style="margin-top:76px" id="install">
+          <div>
+            <h3 class="col">Install it <span style="color:var(--dim);font-size:17px">(once)</span></h3>
+            <p class="lede">SIDM is not in the Chrome Web Store, so you load it yourself. It takes about a minute.</p>
+            <div class="inst"><span class="n">1</span><div><b>Unzip to a permanent folder</b><p><a data-release="extension-zip" href="downloads/sidm-v0.5.2-extension.zip" download>Download the ZIP</a>, right-click it and choose <b class="in">Extract All</b>. Put the folder somewhere it can stay, for example <span class="mono">Documents\SIDM</span>. The browser loads SIDM from this folder every time it starts, so don't leave it in Downloads or delete it.</p></div></div>
+            <div class="inst"><span class="n">2</span><div><b>Load the extension</b><p>Open the extensions page, switch on <b class="in">Developer mode</b>, click <b class="in">Load unpacked</b> and choose the <span class="mono">extension</span> folder inside the folder you just unzipped.</p>
+              <span class="pathrow"><b>Chrome</b><span class="mono">chrome://extensions</span></span>
+              <span class="pathrow"><b>Edge</b><span class="mono">edge://extensions</span></span>
+              <span class="pathrow"><b>Brave</b><span class="mono">brave://extensions</span></span>
+              <p style="margin-top:12px">Then click the puzzle-piece icon in the toolbar and pin SIDM.</p></div></div>
           </div>
-
-          <div class="shot-grid">
-            <figure class="shot">
-              <span class="shot-frame">
-                <img loading="lazy" src="assets/popup-downloads.png" width="400" height="480" alt="The SIDM popup in light theme, open on the Downloads tab, with a tab for This page next to it.">
-              </span>
-              <figcaption>Every download in one list, one click from the toolbar.</figcaption>
-            </figure>
-            <figure class="shot">
-              <span class="shot-frame">
-                <img loading="lazy" src="assets/popup-this-page.png" width="400" height="480" alt="The SIDM popup in dark theme, open on the This page tab, where videos and files found on the current page are listed.">
-              </span>
-              <figcaption>The This page tab lists the media found on the site you are on.</figcaption>
-            </figure>
-          </div>
-
-          <h3 class="sub-head">How it works</h3>
-          <ol class="flow">
-            <li>
-              <span class="flow-title">It watches the page</span>
-              <span class="flow-body">When a video plays, SIDM reads the streams the player loads and the video list in the page's own data, so it knows every quality the site has.</span>
-            </li>
-            <li>
-              <span class="flow-title">It saves in the browser</span>
-              <span class="flow-body">It fetches the video pieces six at a time and joins picture and sound into one MP4, right in the browser. No extra software.</span>
-            </li>
-            <li>
-              <span class="flow-title">It files everything</span>
-              <span class="flow-body">Every download goes to <code>Downloads\SIDM</code>, sorted into folders such as Video, Music and Documents, and shows up in the popup and the manager.</span>
-            </li>
-          </ol>
-
-          <h3 class="sub-head">What it does</h3>
-          <ul class="cards">
-            <li class="card">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
-              </span>
-              <h4>Download button on videos</h4>
-              <p>A <b>Download</b> button appears over videos on Facebook, X, LinkedIn, Instagram, Reddit and many other sites. Highest quality first, or pick a smaller one or audio only.</p>
-            </li>
-            <li class="card">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h8"/></svg>
-              </span>
-              <h4>Organised downloads</h4>
-              <p>Files land in folders by type, so your Downloads folder stays tidy without you lifting a finger.</p>
-            </li>
-            <li class="card">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M4 15l4-5 4 3 5-7 3 4"/></svg>
-              </span>
-              <h4>Progress window</h4>
-              <p>Size, speed and time left for each download, with pause, resume, cancel, a speed limit and what to do when it finishes.</p>
-            </li>
-            <li class="card">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M3 10h18M3 15h18"/></svg>
-              </span>
-              <h4>Download manager</h4>
-              <p>A full page with categories, a sortable list, start and stop for the queue, and a status bar. Select many rows and act on them at once.</p>
-            </li>
-            <li class="card">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h12M4 12h12M4 18h8"/><path d="M19 15v6M16 18l3 3 3-3"/></svg>
-              </span>
-              <h4>Queue and scheduler</h4>
-              <p>Line up big files, start the queue at a set time on chosen days, cap the speed, and get a notification or close the browser when it is done.</p>
-            </li>
-            <li class="card">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>
-              </span>
-              <h4>Link grabber</h4>
-              <p>Collect every file link on a page, filter by name or type, tick the ones you want and download them in one go.</p>
-            </li>
-            <li class="card">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.35-4.35"/><path d="M9.5 9v4l3.5-2z"/></svg>
-              </span>
-              <h4>Media detection</h4>
-              <p>When a page plays a video or audio stream, SIDM notices and lists it in the popup's This page tab, ready to save.</p>
-            </li>
-            <li class="card">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-              </span>
-              <h4>English and <span lang="bn">বাংলা</span></h4>
-              <p>Switch language and light or dark theme in Settings at any time. It follows your system by default.</p>
-            </li>
-            <li class="card private">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
-              </span>
-              <h4>Private by design</h4>
-              <p>No account, no analytics, no ads. Your settings, queue and history stay on your PC. <a href="privacy.html">Read the privacy policy</a>.</p>
-            </li>
-          </ul>
-
-          <div class="how-grid" id="install">
-            <div>
-              <h3 class="sub-head">Install it (once)</h3>
-              <p class="sub-lede">SIDM is not in the Chrome Web Store, so you load it yourself. It takes about a minute.</p>
-              <ol class="steps">
-                <li class="step">
-                  <div>
-                    <h4>Unzip to a permanent folder</h4>
-                    <p><a href="#download">Download the ZIP</a>, right-click it and choose <b>Extract All</b>. Put the folder somewhere it can stay, for example <code>Documents\SIDM</code>. The browser loads SIDM from this folder every time it starts, so don't leave it in Downloads or delete it.</p>
-                  </div>
-                </li>
-                <li class="step">
-                  <div>
-                    <h4>Load the extension</h4>
-                    <p>Open the extensions page, switch on <b>Developer mode</b>, click <b>Load unpacked</b> and choose the <code>extension</code> folder inside the folder you just unzipped.</p>
-                    <table class="browser-table">
-                      <caption class="visually-hidden">Where to find the extensions page in each browser</caption>
-                      <tbody>
-                        <tr>
-                          <th scope="row">Chrome</th>
-                          <td><code>chrome://extensions</code>, switch in the top-right corner.</td>
-                        </tr>
-                        <tr>
-                          <th scope="row">Edge</th>
-                          <td><code>edge://extensions</code>, switch in the left sidebar.</td>
-                        </tr>
-                        <tr>
-                          <th scope="row">Brave</th>
-                          <td><code>brave://extensions</code>, switch in the top-right corner.</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                    <p>Then click the puzzle-piece icon in the toolbar and pin SIDM.</p>
-                  </div>
-                </li>
-              </ol>
-            </div>
-
-            <div>
-              <h3 class="sub-head">Use it</h3>
-              <p class="sub-lede">Four things you will do most.</p>
-              <ul class="use-list">
-                <li>
-                  <h4>Save a video</h4>
-                  <p>Play the video for a few seconds, then click <b>Download</b> on it and pick a quality. The menu follows the download until it says <b>Saved</b>.</p>
-                </li>
-                <li>
-                  <h4>Download a file</h4>
-                  <p>Click a download link as usual and it shows up in SIDM with its progress window, or right-click a link and choose <b>Download link with SIDM</b>. Paste many links at once with <b>Add links</b>.</p>
-                </li>
-                <li>
-                  <h4>Grab a whole page</h4>
-                  <p>Right-click the page, choose <b>Grab all links on this page</b>, filter the list and click <b>Download selected</b>.</p>
-                </li>
-                <li>
-                  <h4>Keep track</h4>
-                  <p>Click the SIDM icon for the latest downloads, or open the download manager for the full list, the queue and the scheduler.</p>
-                </li>
-              </ul>
+          <div>
+            <h3 class="col">Use it</h3>
+            <p class="lede">Four things you will do most.</p>
+            <div class="use">
+              <div><b>Download a video</b><p>Play it for a few seconds, click the <b class="in">Download</b> button on the video and pick a quality. The menu follows the download until it says <b class="in">Saved</b>.</p></div>
+              <div><b>Download a file</b><p>Click a download link as usual and it shows up in SIDM with its progress window, or right-click a link and choose <b class="in">Download link with SIDM</b>. Paste many links at once with <b class="in">Add links</b>.</p></div>
+              <div><b>Grab a whole page</b><p>Right-click the page, choose <b class="in">Grab all links on this page</b>, filter the list and click <b class="in">Download selected</b>.</p></div>
+              <div><b>Keep track</b><p>Click the SIDM icon for the latest downloads, or open the download manager for the full list, the queue and the scheduler.</p></div>
             </div>
           </div>
         </div>
-      </section>
+      </div></section>
+      <div class="stream" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1100 44" preserveAspectRatio="none"><path d="M0 22 C 360 22, 740 6, 1100 6" stroke="#8b7cff" stroke-width="2"/><path d="M0 22 C 360 22, 740 38, 1100 38" stroke="#ff9a5c" stroke-width="2" opacity=".7"/></svg></div>
 
-      <!-- Windows desktop program -->
-      <section class="alt" id="windows" aria-labelledby="windows-title">
-        <div class="wrap">
-          <div class="section-head">
-            <p class="kicker">Windows 10 and 11 · optional</p>
-            <h2 id="windows-title">SIDM desktop program for Windows</h2>
-            <p>A small program that runs next to the extension. You only need it for YouTube and for the fastest big-file downloads; everything else works without it.</p>
+      <section class="sec" id="windows"><div class="wrap">
+        <div class="sec-head center"><span class="eyebrow">Windows 10 and 11 · Optional</span><h2>SIDM desktop program<br>for Windows</h2><p>A small program that runs next to the extension. You only need it for YouTube and for the fastest big-file downloads; everything else works without it.</p></div>
+        <div class="win-grid">
+          <div class="appwin" role="group" aria-label="SIDM desktop download queue">
+            <div class="b-top"><span class="dots"><i style="background:#ff6b6b"></i><i style="background:#ffbe50"></i><i style="background:#3ddc97"></i></span><span class="url">SIDM — Download manager</span><span class="speed-chip">16 streams</span></div>
+            <div class="qrow"><span class="ficon" style="background:rgba(255,122,198,.16);color:#ff7ac6">MP4</span><span class="grow"><b>youtube-video-1080p.mp4</b><small>74 MB of 98 MB · 12.4 MB/s · 2s left</small><span class="bar" style="display:block"><i style="width:76%"></i></span></span><span class="pct">76%</span></div>
+            <div class="qrow"><span class="ficon" style="background:rgba(139,124,255,.16);color:var(--lav)">ZIP</span><span class="grow"><b>big-archive.zip</b><small>1.8 GB of 4.2 GB · 16 connections · paused</small><span class="bar" style="display:block"><i style="width:43%"></i></span></span><span class="pct">43%</span></div>
+            <div class="qrow"><span class="ficon" style="background:rgba(61,220,151,.14);color:var(--mint)">MP3</span><span class="grow"><b>podcast-episode.mp3</b><small>Saved to Downloads/SIDM/Music</small><span class="bar" style="display:block"><i style="width:100%"></i></span></span><span class="pct" style="color:var(--mint)">✓</span></div>
+            <div class="segs" style="margin-top:16px" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="a"></i><i></i><i></i><i></i></div>
+            <div class="dl-sub"><span>Speed limit, queue &amp; scheduler built in</span><b>No admin rights needed</b></div>
           </div>
-
-          <h3 class="sub-head">How it works</h3>
-          <ol class="flow">
-            <li>
-              <span class="flow-title">It starts with the browser</span>
-              <span class="flow-body">Once installed, the extension finds it by itself and talks to it directly on your PC. Nothing goes through a server of ours.</span>
-            </li>
-            <li>
-              <span class="flow-title">It uses proven tools</span>
-              <span class="flow-body">It runs <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> and <a href="https://ffmpeg.org/">ffmpeg</a> to read YouTube and over a thousand other sites, and joins picture and sound into one file.</span>
-            </li>
-            <li>
-              <span class="flow-title">It splits big files</span>
-              <span class="flow-body">Files of 1 MB or more, on servers that allow it, are downloaded over up to 16 connections at once and can be paused and resumed.</span>
-            </li>
-          </ol>
-
-          <h3 class="sub-head">What it adds</h3>
-          <ul class="cards">
-            <li class="card">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
-              </span>
-              <h4>YouTube downloads</h4>
-              <p>Videos and Shorts in the quality you choose, or audio only. The first YouTube download shows a short notice about YouTube's terms.</p>
-            </li>
-            <li class="card">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h6"/><path d="M17 14l3 3-3 3"/></svg>
-              </span>
-              <h4>Size of every quality</h4>
-              <p>The quality menu shows how big each file will be, for example “≈ 98 MB”, and hides qualities the video does not have.</p>
-            </li>
-            <li class="card">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5 12 16l2.5-2.5"/></svg>
-              </span>
-              <h4>Choose where to save</h4>
-              <p>Each video opens Windows' folder window, and the last folder is suggested next time. You can switch this off in Settings.</p>
-            </li>
-            <li class="card">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/><path d="M8 4v16"/></svg>
-              </span>
-              <h4>Up to 16 connections</h4>
-              <p>Big files come down in parts at the same time, with a parts view, resume after a pause and a speed limit for one file or all of them.</p>
-            </li>
-            <li class="card">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
-              </span>
-              <h4>Keeps itself current</h4>
-              <p>Run <b>Update SIDM tools</b> from the Start menu, or run Setup again, to fetch the newest yt-dlp when a site changes.</p>
-            </li>
-            <li class="card private">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
-              </span>
-              <h4>No admin rights</h4>
-              <p>Installs just for you, in your own user folder, and removes cleanly from Windows Settings like any other app.</p>
-            </li>
-          </ul>
-
-          <div class="how-grid">
-            <div>
-              <h3 class="sub-head">Install it</h3>
-              <ol class="steps">
-                <li class="step">
-                  <div>
-                    <h4>Get SIDM Setup</h4>
-                    <p>In SIDM <b>Settings</b>, click <b>Install SIDM for Windows</b> (Setup comes inside the extension ZIP), or download <a data-release="companion-setup-zip" href="downloads/sidm-v0.5.2-companion-setup.exe" download>SIDM Setup</a> (<span data-release="companion-setup-size">165 KB</span>).</p>
-                    <p class="release-hash">SHA-256: <code data-release="companion-setup-sha256">3bee42c29c3057c4229597c1faff7e3d4a61af9e6571c50bf27021706ff8e769</code></p>
-                  </div>
-                </li>
-                <li class="step">
-                  <div>
-                    <h4>Run it and click Install</h4>
-                    <p>Setup fetches its tools (about 200 MB) and connects to Chrome, Edge and Brave. When it is done, the extension's Settings page turns green by itself.</p>
-                  </div>
-                </li>
-              </ol>
-              <aside class="callout" aria-labelledby="smartscreen-title">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>
-                <div>
-                  <h4 id="smartscreen-title">Windows may warn you</h4>
-                  <p>SmartScreen may say “Windows protected your PC” because the program is new and not yet signed. Click <b>More info</b>, then <b>Run anyway</b>.</p>
-                </div>
-              </aside>
-              <p class="small-note">Prefer a folder you control? The <a data-release="companion-windows-zip" href="downloads/sidm-v0.5.2-companion-windows.zip" download>companion ZIP for Windows</a> (<span data-release="companion-windows-size">28 KB</span>, SHA-256 <code data-release="companion-windows-sha256">9854e3dfa7d2bc9475a676d56cb41294b187ff9ba985cb561fcf24f19f48114e</code>) does the same with <code>install.bat</code>, a plain text script you can read in Notepad.</p>
-            </div>
-
-            <div>
-              <h3 class="sub-head">Use it</h3>
-              <p class="sub-lede">There is nothing new to learn: you keep using the extension.</p>
-              <ul class="use-list">
-                <li>
-                  <h4>On YouTube</h4>
-                  <p>Open a video and click <b>Download</b> on it. The menu says it is working with the SIDM desktop program and shows the size of each quality.</p>
-                </li>
-                <li>
-                  <h4>Pick a quality and a folder</h4>
-                  <p>Click a quality, choose a folder in the window that opens, and the menu shows “Downloading… 12%” until it says <b>Saved</b>.</p>
-                </li>
-                <li>
-                  <h4>Big files</h4>
-                  <p>Download as usual. SIDM sends large files to the program, which splits them across connections. Watch the parts in the progress window.</p>
-                </li>
-                <li>
-                  <h4>If something fails</h4>
-                  <p>The menu shows the reason. <b>Copy debug info</b> collects what SIDM saw on the page, to send with a bug report.</p>
-                </li>
-              </ul>
+          <div>
+            <h3 style="font-size:24px;margin-bottom:20px">How it works</h3>
+            <div class="use">
+              <div><b>It starts with the browser</b><p>Once installed, the extension finds it by itself and talks to it directly on your PC. Nothing goes through a server of ours.</p></div>
+              <div><b>It uses proven tools</b><p>It runs <b class="in">yt-dlp</b> and <b class="in">ffmpeg</b> to read YouTube and over a thousand other sites, and joins picture and sound into one file.</p></div>
+              <div><b>It splits big files</b><p>Files of 1 MB or more, on servers that allow it, are downloaded over up to 16 connections at once and can be paused and resumed.</p></div>
             </div>
           </div>
         </div>
-      </section>
-
-      <!-- ================= Part 2 ================= -->
-      <div class="part-banner" id="phone">
-        <div class="wrap">
-          <p class="part-label">Part 2</p>
-          <h2 class="part-title">On your phone</h2>
-          <p>The same idea, built for Android: share a link, pick a quality, done.</p>
+        <h3 style="font-size:26px;margin:64px 0 22px">What it adds</h3>
+        <div class="winapp">
+          <div class="winapp-bar"><span class="dots"><i style="background:#ff6b6b"></i><i style="background:#ffbe50"></i><i style="background:#3ddc97"></i></span><span class="url">SIDM desktop program — Windows</span><span class="speed-chip">16 streams</span></div>
+          <div class="winapp-body">
+            <div class="winapp-list" role="group" aria-label="Windows features"><button type="button" aria-pressed="false" data-win="yt"><span class="wi2">▶</span>YouTube downloads</button><button type="button" aria-pressed="false" data-win="size"><span class="wi2">▤</span>Size of every quality</button><button type="button" aria-pressed="false" data-win="folder"><span class="wi2">📁</span>Choose where to save</button><button type="button" aria-pressed="true" data-win="conn" class="on"><span class="wi2">≋</span>Up to 16 connections</button><button type="button" aria-pressed="false" data-win="update"><span class="wi2">↻</span>Keeps itself current</button><button type="button" aria-pressed="false" data-win="admin"><span class="wi2">⛨</span>No admin rights</button></div>
+            <div class="winapp-detail"><div class="detail-pane" data-pane="yt"><h3>YouTube downloads</h3><p>Videos and Shorts in the quality you choose, or audio only. The first YouTube download shows a short notice about YouTube's terms.</p><div class="detail-viz"><div class="folder-chips" style="margin:0"><span>▶ YouTube</span><span>Shorts</span><span>♪ MP3</span></div></div></div><div class="detail-pane" data-pane="size"><h3>Size of every quality</h3><p>The quality menu shows how big each file will be, for example “~ 98 MB”, and hides qualities the video does not have.</p><div class="detail-viz"><div class="r"><span style="width:110px">1080p · 98 MB</span><span class="bar"><i style="width:100%"></i></span></div><div class="r"><span style="width:110px">720p · 52 MB</span><span class="bar"><i style="width:53%"></i></span></div><div class="r"><span style="width:110px">MP3 · 4 MB</span><span class="bar"><i style="width:8%"></i></span></div></div></div><div class="detail-pane" data-pane="folder"><h3>Choose where to save</h3><p>Each video opens Windows' folder window, and the last folder is suggested next time. You can switch this off in Settings.</p><div class="detail-viz"><div class="folder-chips" style="margin:0"><span>📁 Choose folder</span><span>✓ Last folder remembered</span></div></div></div><div class="detail-pane on" data-pane="conn"><h3>Up to 16 connections</h3><p>Big files come down in parts at the same time, with a parts view, resume after a pause and a speed limit for one file or all of them.</p><div class="detail-viz"><div style="display:flex;flex-wrap:wrap;gap:18px;align-items:end;justify-content:space-between"><span class="big-speed grad">12.4 MB/s</span><span style="color:var(--mut);font-weight:800">16 streams · one file</span></div><div class="segs" style="margin-top:18px" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="a"></i><i></i><i></i><i></i><i></i></div></div></div><div class="detail-pane" data-pane="update"><h3>Keeps itself current</h3><p>Run Update SIDM tools from the Start menu, or run Setup again, to fetch the newest yt-dlp when a site changes.</p><div class="detail-viz"><div class="folder-chips" style="margin:0"><span>↻ Update SIDM tools</span><span>yt-dlp · newest</span></div></div></div><div class="detail-pane" data-pane="admin"><h3>No admin rights</h3><p>Installs just for you, in your own user folder, and removes cleanly from Windows Settings like any other app.</p><div class="detail-viz"><div class="folder-chips" style="margin:0"><span>✓ Per-user install</span><span>✓ Clean uninstall</span></div></div></div></div>
+          </div>
         </div>
-      </div>
-
-      <!-- Android -->
-      <!--
-        Android downloads, rewritten by scripts/release.py (apk-dir option):
-          data-release="android-zip" / "android-size" / "android-sha256"              sidm-v<version>-android.apk (64-bit ARM)
-          data-release="android-32bit-zip" / "android-32bit-size" / "android-32bit-sha256"  sidm-v<version>-android-32bit.apk
-      -->
-      <section id="android" aria-labelledby="android-title">
-        <div class="wrap">
-          <div class="section-head">
-            <p class="kicker">Android 8 and newer</p>
-            <h2 id="android-title">SIDM for Android</h2>
-            <p>Save videos from Facebook, Instagram, TikTok, X, YouTube and over a thousand other sites, and files from any link, straight to your phone. Free, no account. It is not in the Play Store, so you install it from here.</p>
+        <div class="two" style="margin-top:72px">
+          <div>
+            <h3 class="col">Install it</h3><p class="lede">Two steps, no admin rights.</p>
+            <div class="inst"><span class="n">1</span><div><b>Get SIDM Setup</b><p>In SIDM Settings, click <b class="in">Install SIDM for Windows</b> (Setup comes inside the extension ZIP), or download <a data-release="companion-setup-zip" href="downloads/sidm-v0.5.2-companion-setup.exe" download>SIDM Setup</a> (<span data-release="companion-setup-size">165 KB</span>).</p></div></div>
+            <div class="inst"><span class="n">2</span><div><b>Run it and click Install</b><p>Setup fetches its tools (about 200 MB) and connects to Chrome, Edge and Brave. When it is done, the extension's Settings page turns green by itself.</p></div></div>
+            <div class="warn"><span class="wi">⚠</span><div><b>Windows may warn you</b><p>SmartScreen may say “Windows protected your PC” because the program is new and not yet signed. Click <b class="in">More info</b>, then <b class="in">Run anyway</b>.</p></div></div>
+            <p style="color:var(--dim);font-size:13.5px;margin-top:16px">Prefer a folder you control? The <a data-release="companion-windows-zip" href="downloads/sidm-v0.5.2-companion-windows.zip" download>companion ZIP for Windows</a> (<span data-release="companion-windows-size">28 KB</span>) does the same with <span class="mono">install.bat</span>, a plain text script you can read in Notepad.</p>
           </div>
-
-          <div class="center-actions">
-            <a class="btn btn-primary btn-big" id="android-link" data-release="android-zip" href="https://github.com/ShamimHosen75/GetSmart-DM/releases/download/v0.5.2/sidm-v0.5.2-android.apk" download>
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-              Download for Android
-            </a>
-            <p class="release-meta">
-              <span>Version <span data-release="version">0.5.2</span></span>
-              <span>APK, <span data-release="android-size">58.7 MB</span></span>
-              <span>Android 8 and newer</span>
-            </p>
-            <p class="release-hash">SHA-256: <code data-release="android-sha256">bd02de4d5d0f842ea0fc8a0b9a6e4e80ae0ff5123ca79ae0eeb63ec8f5b5a3de</code></p>
-            <p class="hero-note">Phone older than about 2017? Try the <a data-release="android-32bit-zip" href="https://github.com/ShamimHosen75/GetSmart-DM/releases/download/v0.5.2/sidm-v0.5.2-android-32bit.apk" download>32-bit version</a> (<span data-release="android-32bit-size">52.4 MB</span>, SHA-256 <code data-release="android-32bit-sha256">a96226a0be21599055e9fa55a0f438f9d61d77e76676f6c5cdda4df49e5020bc</code>).</p>
-          </div>
-
-          <h3 class="sub-head">How it works</h3>
-          <ol class="flow">
-            <li>
-              <span class="flow-title">Everything runs on the phone</span>
-              <span class="flow-body">yt-dlp and ffmpeg are built into the app, so it reads the video and joins picture and sound without any server in between.</span>
-            </li>
-            <li>
-              <span class="flow-title">Its own fast engine</span>
-              <span class="flow-body">Files download over several connections at once and keep going in the background, even with the screen locked.</span>
-            </li>
-            <li>
-              <span class="flow-title">It stays up to date</span>
-              <span class="flow-body">The video engine updates itself once a day, so sites keep working when they change, and SIDM tells you when a new app version is out.</span>
-            </li>
-          </ol>
-
-          <h3 class="sub-head">What it does</h3>
-          <ul class="cards">
-            <li class="card">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg>
-              </span>
-              <h4>Share to SIDM</h4>
-              <p>From Instagram, TikTok, Facebook, YouTube, X or any app, tap <b>Share</b> and pick SIDM. Or paste a link.</p>
-            </li>
-            <li class="card">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
-              </span>
-              <h4>Any quality, or MP3</h4>
-              <p>The original quality comes first. Choose a smaller one to save space, or audio only as an MP3.</p>
-            </li>
-            <li class="card">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-              </span>
-              <h4>Built-in browser</h4>
-              <p>Browse a site inside SIDM and tap <b>Download</b> on what plays. Sign in there for posts only your account can see.</p>
-            </li>
-            <li class="card">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a5.5 5.5 0 0 1 8 0"/><path d="M12 19h.01"/></svg>
-              </span>
-              <h4>Pause, resume, Wi-Fi only</h4>
-              <p>Pause and resume without starting over, wait for Wi-Fi, set a speed limit and how many downloads run at once.</p>
-            </li>
-            <li class="card">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
-              </span>
-              <h4>Straight to your Gallery</h4>
-              <p>Finished files go to <b>Downloads/SIDM</b>, so videos appear in your Gallery and files in the Files app. Open, share or delete from the list.</p>
-            </li>
-            <li class="card private">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
-              </span>
-              <h4>English and <span lang="bn">বাংলা</span>, no tracking</h4>
-              <p>Switch language and light or dark theme in Settings. No account, no ads, no analytics.</p>
-            </li>
-          </ul>
-
-          <div class="how-grid">
-            <div>
-              <h3 class="sub-head">Install it</h3>
-              <ol class="steps">
-                <li class="step">
-                  <div>
-                    <h4>Download on your phone</h4>
-                    <p>Open this page on your Android phone and tap <b>Download for Android</b>. If Chrome asks whether to keep the file, tap <b>Download anyway</b>.</p>
-                  </div>
-                </li>
-                <li class="step">
-                  <div>
-                    <h4>Install it</h4>
-                    <p>Tap the downloaded file. Android asks once to allow installs from your browser: tap <b>Settings</b>, switch on <b>Allow from this source</b>, go back and tap <b>Install</b>. If Google Play Protect says the app is from an unknown developer, tap <b>More details</b>, then <b>Install anyway</b>.</p>
-                  </div>
-                </li>
-              </ol>
-            </div>
-            <div>
-              <h3 class="sub-head">Use it</h3>
-              <ul class="use-list">
-                <li>
-                  <h4>Share a video</h4>
-                  <p>In Instagram, TikTok, Facebook, YouTube or X, tap <b>Share</b>, then <b>SIDM</b>. Pick the quality and tap <b>Download</b>.</p>
-                </li>
-                <li>
-                  <h4>Paste a link</h4>
-                  <p>Copy any video or file link, open SIDM and paste it. For a file, SIDM shows its name and size before it starts.</p>
-                </li>
-                <li>
-                  <h4>Find it</h4>
-                  <p>Follow progress in SIDM or the notification. When it is done, tap <b>Open</b> or find it in your Gallery.</p>
-                </li>
-              </ul>
+          <div>
+            <h3 class="col">Use it</h3><p class="lede">There is nothing new to learn: you keep using the extension.</p>
+            <div class="use">
+              <div><b>YouTube, with sizes</b><p>Play a YouTube video and click Download. The menu works with the SIDM desktop program and shows the size of each quality.</p></div>
+              <div><b>Pick a quality and a folder</b><p>Click a quality, choose a folder in the window that opens, and the menu shows “Downloading… 12%” until it says <b class="in">Saved</b>.</p></div>
+              <div><b>Big files</b><p>Download as usual. SIDM sends large files to the program, which splits them across connections. Watch the parts in the progress window.</p></div>
+              <div><b>If something fails</b><p>The menu shows the reason. <b class="in">Copy debug info</b> collects what SIDM saw on the page, to send with a bug report.</p></div>
             </div>
           </div>
-          <p class="small-note center">On an iPhone? A SIDM web app for iPhone is planned for later. There is no iPhone app yet.</p>
         </div>
-      </section>
+      </div></section>
 
-      <!-- Guides -->
-      <section class="alt" id="guides" aria-labelledby="guides-title">
-        <div class="wrap">
-          <div class="section-head">
-            <p class="kicker">Guides</p>
-            <h2 id="guides-title">How to download from your favourite sites</h2>
-            <p>Short, step-by-step guides for a computer and an Android phone.</p>
-          </div>
-          <ul class="guide-grid guide-grid-wide">
-            <li><a class="guide-card" href="download-facebook-videos.html"><span class="guide-card-name">Download Facebook videos</span><span class="guide-card-desc">Reels, feed videos and Watch, in HD.</span></a></li>
-            <li><a class="guide-card" href="download-instagram-reels.html"><span class="guide-card-name">Download Instagram reels</span><span class="guide-card-desc">Reels and video posts, to PC or phone.</span></a></li>
-            <li><a class="guide-card" href="download-tiktok-videos.html"><span class="guide-card-name">Download TikTok videos</span><span class="guide-card-desc">Save TikToks as MP4 or MP3.</span></a></li>
-            <li><a class="guide-card" href="download-twitter-videos.html"><span class="guide-card-name">Download X (Twitter) videos</span><span class="guide-card-desc">Videos and GIFs from posts.</span></a></li>
-            <li><a class="guide-card" href="download-linkedin-videos.html"><span class="guide-card-name">Download LinkedIn videos</span><span class="guide-card-desc">Videos from posts, with their sound.</span></a></li>
-            <li><a class="guide-card" href="download-reddit-videos.html"><span class="guide-card-name">Download Reddit videos</span><span class="guide-card-desc">With sound, joined into one MP4.</span></a></li>
-            <li><a class="guide-card" href="download-vimeo-videos.html"><span class="guide-card-name">Download Vimeo videos</span><span class="guide-card-desc">Public and embedded Vimeo videos.</span></a></li>
-            <li><a class="guide-card" href="download-youtube-videos.html"><span class="guide-card-name">Download YouTube videos</span><span class="guide-card-desc">Videos, Shorts and audio, with sizes shown.</span></a></li>
-          </ul>
-          <p class="center-link"><a href="guides.html">See all guides</a></p>
-        </div>
-      </section>
+      <section class="part" id="android"><div class="wrap">
+        <span class="eyebrow">Part 2</span><h2>On your phone</h2>
+        <p>The same idea, built for Android: share a link, pick a quality, done.</p>
+      </div></section>
 
-      <!-- FAQ -->
-      <section id="faq" aria-labelledby="faq-title">
-        <div class="wrap">
-          <div class="section-head">
-            <h2 id="faq-title">Questions and answers</h2>
+      <section class="sec" style="padding-top:56px"><div class="wrap">
+        <div class="win-grid">
+          <div>
+            <span class="eyebrow">Android 8 and newer</span>
+            <h2 style="font-size:clamp(32px,4.6vw,48px);font-weight:800;margin:14px 0 12px">SIDM for Android</h2>
+            <p style="color:var(--mut);font-size:17px;max-width:520px">Save videos from Facebook, Instagram, TikTok, X, YouTube and over a thousand other sites, and files from any link, straight to your phone. Free, no account. It is not in the Play Store, so you install it from here.</p>
+            <div class="cta-row"><a class="btn btn-p" id="android-link" data-release="android-zip" href="https://github.com/ShamimHosen75/GetSmart-DM/releases/download/v0.5.2/sidm-v0.5.2-android.apk" download>↓ Download for Android</a></div>
+            <p class="meta">Version <span data-release="version">0.5.2</span> · APK <span data-release="android-size">58.7 MB</span> · Android 8 and newer</p>
+            <p style="color:var(--dim);font-size:13.5px;margin-top:12px">Phone older than about 2017? Use the <a data-release="android-32bit-zip" href="https://github.com/ShamimHosen75/GetSmart-DM/releases/download/v0.5.2/sidm-v0.5.2-android-32bit.apk" download>32-bit version</a> (<span data-release="android-32bit-size">52.4 MB</span>).<br>On an iPhone? A SIDM web app for iPhone is planned for later. There is no iPhone app yet.</p>
+            <h3 style="font-size:24px;margin:44px 0 20px">How it works</h3>
+            <div class="use">
+              <div><b>Everything runs on the phone</b><p>yt-dlp and ffmpeg are built into the app, so it reads the video and joins picture and sound without any server in between.</p></div>
+              <div><b>Its own fast engine</b><p>Files download over several connections at once and keep going in the background, even with the screen locked.</p></div>
+              <div><b>It stays up to date</b><p>The video engine updates itself once a day, so sites keep working when they change, and SIDM tells you when a new app version is out.</p></div>
+            </div>
           </div>
-          <div class="faq">
-            <details>
-              <summary>Why is it not in the Chrome Web Store or Play Store?</summary>
-              <div class="answer">
-                <p>Neither store accepts apps that download videos from social sites. Rather than remove that feature, we publish SIDM here for you to install yourself. It is the same kind of extension and app, just installed by hand.</p>
-                <p>Because the extension is loaded in Developer mode, some browsers show a reminder about developer-mode extensions when they start. You can close it.</p>
+          <div class="phone" role="group" aria-label="SIDM Android app">
+            <div class="phone-scr">
+              <div class="notch"></div>
+              <div class="dh">Download anything</div><p class="psub">Share a link, or paste one here.</p>
+              <div class="paste">🔗&nbsp; Paste a video or file link</div>
+              <div class="pcard">
+                <div class="thumb"><span>1080p · 98 MB</span></div>
+                <b style="font-family:Sora;font-size:15px">video-1080p.mp4</b>
+                <div class="segs" style="margin:10px 0 8px" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="a"></i><i></i><i></i><i></i><i></i></div>
+                <div class="dl-sub"><span>Background · Wi-Fi only</span><b>76% · 9.8 MB/s</b></div>
               </div>
-            </details>
-            <details>
-              <summary>Do I need the Windows desktop program?</summary>
-              <div class="answer">
-                <p>Most people don't. The extension saves videos from most sites on its own. Add the desktop program if you want YouTube, the size of each quality before you download, a folder choice for each video, or up to 16 connections for big files.</p>
+              <div class="pcard" style="display:flex;gap:12px;align-items:center">
+                <span class="tick" style="width:32px;height:32px;flex:none;border-radius:50%;background:rgba(61,220,151,.16);color:var(--mint);display:grid;place-items:center;font-weight:800">✓</span>
+                <span><b style="font-size:14px;display:block">Saved to Gallery</b><small style="color:var(--mut)">Downloads/SIDM · ready to watch</small></span>
               </div>
-            </details>
-            <details>
-              <summary>Can it download from YouTube?</summary>
-              <div class="answer">
-                <p>Yes, with the Windows desktop program on a computer, or with the Android app. YouTube scrambles its video streams, so the extension alone cannot save them. YouTube's Terms of Service do not allow downloading except where YouTube offers a download button, so the first YouTube download shows a notice: only save videos you own or have permission to save. You are responsible for following those terms. You can switch YouTube off in Settings.</p>
-              </div>
-            </details>
-            <details>
-              <summary>Which videos won't work?</summary>
-              <div class="answer">
-                <p>Anything protected by DRM, such as Netflix, Prime Video, Disney+ and Spotify. SIDM detects these and refuses; it does not try to get around copy protection.</p>
-                <p>Live streams cannot be saved while they are live. Private videos and members-only or paid content you cannot see will also fail. If you can't play it, SIDM can't save it.</p>
-              </div>
-            </details>
-            <details>
-              <summary>A site that used to work stopped working. What do I do?</summary>
-              <div class="answer">
-                <p>First play the video for a few seconds and click <b>Download</b> again: the extension saves what the page plays, so it needs the video to start. Sites also change how they serve video now and then; a new SIDM version fixes that, and the popup shows <b>Update available</b> when there is one.</p>
-                <p>With the Windows desktop program, open the Start menu and run <b>Update SIDM tools</b> to fetch the newest yt-dlp. The Android app updates its video engine by itself every day.</p>
-              </div>
-            </details>
-            <details>
-              <summary>Is it safe?</summary>
-              <div class="answer">
-                <p>SIDM has no account, no analytics and no ads, and it never sends your browsing to us. The extension is plain JavaScript you can read, and on its own it installs nothing else. Only the optional desktop program downloads tools: yt-dlp, ffmpeg, Deno and a small embedded Python, all open source, fetched from their public release pages. The source code of every part, including the Android app, is public.</p>
-                <p>The extension asks for broad permissions because a download manager has to see downloads and media on any site. Our <a href="privacy.html">privacy policy</a> explains each one.</p>
-              </div>
-            </details>
-            <details>
-              <summary>Does it work on Mac or Linux? What about iPhone?</summary>
-              <div class="answer">
-                <p>Yes for Mac and Linux: the same extension ZIP works in Chrome, Chromium, Edge or Brave. Load it the same way as above.</p>
-                <p>For YouTube, the optional desktop program has a <a data-release="companion-macos-linux-zip" href="downloads/sidm-v0.5.2-companion-macos-linux.zip" download>Mac and Linux ZIP</a> (<span data-release="companion-macos-linux-size">29 KB</span>, SHA-256 <code data-release="companion-macos-linux-sha256">fff38204661e93a94fb79806599b8dcfd620d816560f8584d81f9abea57e5c57</code>). Extract it next to the extension, open Terminal in the <code>companion</code> folder and run <code>bash install.sh</code>. No <code>sudo</code> needed. It uses the Python 3 that comes with your system (on a Mac, if you are asked to install the Command Line Tools, say yes), downloads yt-dlp and ffmpeg into that folder (on a Mac it uses Homebrew's ffmpeg if you have Homebrew), and connects them to your browsers. To update yt-dlp later, run <code>./yt-dlp -U</code> in the same folder.</p>
-                <p>Browsers installed as Snap or Flatpak packages on Linux cannot start the desktop program; use the browser's regular package instead.</p>
-                <p>For iPhone, a SIDM web app is planned for later. There is no native iPhone app.</p>
-              </div>
-            </details>
+              <div class="pnav"><div class="on"><i>⌂</i>Home</div><div><i>↓</i>Downloads</div><div><i>◎</i>Browser</div><div><i>⚙</i>Settings</div></div>
+            </div>
           </div>
         </div>
-      </section>
+        <h3 style="font-size:26px;margin:68px 0 22px">What it does</h3>
+        <div class="grid3" id="and-grid">
+          <article class="card feat"><div class="visual" aria-hidden="true"><div class="pillrow"><span>Share → SIDM</span><span>Paste link</span></div></div><h3>Share to SIDM</h3><p>From Instagram, TikTok, Facebook, YouTube, X or any app, tap Share and pick SIDM. Or paste a link.</p></article>
+          <article class="card feat"><div class="visual" aria-hidden="true"><div class="pillrow"><span>1080p</span><span>720p</span><span>♪ MP3</span></div></div><h3>Any quality, or MP3</h3><p>The original quality comes first. Choose a smaller one to save space, or audio only as an MP3.</p></article>
+          <article class="card feat"><div class="visual" aria-hidden="true"><div class="pillrow"><span>◎ Built-in browser</span><span>Sign in there</span></div></div><h3>Built-in browser</h3><p>Browse a site inside SIDM and tap Download on what plays. Sign in there for posts only your account can see.</p></article>
+          <article class="card feat"><div class="visual" aria-hidden="true"><div class="r"><span>Wi-Fi only</span><span class="bar"><i style="width:70%"></i></span></div><div class="pillrow"><span>⏸ Pause</span><span>Speed limit</span></div></div><h3>Pause, resume, Wi-Fi only</h3><p>Pause and resume without starting over, wait for Wi-Fi, set a speed limit and how many downloads run at once.</p></article>
+          <article class="card feat"><div class="visual" aria-hidden="true"><div class="pillrow"><span>🖼 Gallery</span><span>Downloads/SIDM</span></div></div><h3>Straight to your Gallery</h3><p>Finished files go to Downloads/SIDM, so videos appear in your Gallery and files in the Files app. Open, share or delete from the list.</p></article>
+          <article class="card feat"><div class="visual" aria-hidden="true"><div class="pillrow"><span>English</span><span>বাংলা</span><span>✓ No tracking</span></div></div><h3>English and বাংলা, no tracking</h3><p>Switch language and light or dark theme in Settings. No account, no ads, no analytics.</p></article>
+        </div>
+        <div class="two" style="margin-top:72px">
+          <div>
+            <h3 class="col">Install it</h3><p class="lede">Straight from this page, in about a minute.</p>
+            <div class="inst"><span class="n">1</span><div><b>Download on your phone</b><p>Open this page on your Android phone and tap <b class="in">Download for Android</b>. If Chrome asks whether to keep the file, tap <b class="in">Download anyway</b>.</p></div></div>
+            <div class="inst"><span class="n">2</span><div><b>Allow the install</b><p>Tap the downloaded file. Android asks once to allow installs from your browser: tap <b class="in">Settings</b>, switch on <b class="in">Allow from this source</b>, go back and tap <b class="in">Install</b>. If Google Play Protect says the app is from an unknown developer, tap <b class="in">More details</b>, then <b class="in">Install anyway</b>.</p></div></div>
+          </div>
+          <div>
+            <h3 class="col">Use it</h3><p class="lede">Two ways in, same result.</p>
+            <div class="use">
+              <div><b>Share a video</b><p>In Instagram, TikTok, Facebook, YouTube or X, tap <b class="in">Share</b>, then <b class="in">SIDM</b>. Pick the quality and tap <b class="in">Download</b>.</p></div>
+              <div><b>Paste a link</b><p>Copy any video or file link, open SIDM and paste it. For a file, SIDM shows its name and size before it starts.</p></div>
+              <div><b>Watch it land</b><p>Follow progress in the app or the notification. When it is done, tap <b class="in">Open</b> or find it in your Gallery.</p></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <div class="stream" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1100 44" preserveAspectRatio="none"><path d="M0 6 C 380 6, 700 22, 1100 22" stroke="#ff7ac6" stroke-width="2" opacity=".7"/><path d="M0 38 C 380 38, 700 22, 1100 22" stroke="#8b7cff" stroke-width="2"/></svg></div>
+
+      <section class="sec" id="guides"><div class="wrap">
+        <div class="sec-head center"><span class="eyebrow">Guides</span><h2>How to download from<br>your favourite sites</h2><p>Short, step-by-step guides for a computer and an Android phone.</p></div>
+        <div class="guides" id="guide-grid">
+          <a class="guide" href="download-facebook-videos.html"><span class="gdot" style="background:#1877f2;border:1px solid var(--line2)" aria-hidden="true">f</span><span><b>Download Facebook videos</b><span class="gp">Reels, feed videos and Watch, in HD.</span></span><span class="arr" aria-hidden="true">→</span></a>
+          <a class="guide" href="download-instagram-reels.html"><span class="gdot" style="background:linear-gradient(140deg,#f9a03f,#e1306c,#833ab4);border:1px solid var(--line2)" aria-hidden="true">◎</span><span><b>Download Instagram reels</b><span class="gp">Reels and video posts, to PC or phone.</span></span><span class="arr" aria-hidden="true">→</span></a>
+          <a class="guide" href="download-tiktok-videos.html"><span class="gdot" style="background:#16161f;border:1px solid var(--line2)" aria-hidden="true">♪</span><span><b>Download TikTok videos</b><span class="gp">Save TikToks as MP4 or MP3.</span></span><span class="arr" aria-hidden="true">→</span></a>
+          <a class="guide" href="download-twitter-videos.html"><span class="gdot" style="background:#000;border:1px solid var(--line2)" aria-hidden="true">𝕏</span><span><b>Download X (Twitter) videos</b><span class="gp">Videos and GIFs from posts.</span></span><span class="arr" aria-hidden="true">→</span></a>
+          <a class="guide" href="download-linkedin-videos.html"><span class="gdot" style="background:#0a66c2;border:1px solid var(--line2)" aria-hidden="true">in</span><span><b>Download LinkedIn videos</b><span class="gp">Videos from posts, with their sound.</span></span><span class="arr" aria-hidden="true">→</span></a>
+          <a class="guide" href="download-reddit-videos.html"><span class="gdot" style="background:#ff4500;border:1px solid var(--line2)" aria-hidden="true">◉</span><span><b>Download Reddit videos</b><span class="gp">With sound, joined into one MP4.</span></span><span class="arr" aria-hidden="true">→</span></a>
+          <a class="guide" href="download-vimeo-videos.html"><span class="gdot" style="background:#17b3e8;border:1px solid var(--line2)" aria-hidden="true">▶</span><span><b>Download Vimeo videos</b><span class="gp">Public and embedded Vimeo videos.</span></span><span class="arr" aria-hidden="true">→</span></a>
+          <a class="guide" href="download-youtube-videos.html"><span class="gdot" style="background:#ff0033;border:1px solid var(--line2)" aria-hidden="true">▶</span><span><b>Download YouTube videos</b><span class="gp">Videos, Shorts and audio, with sizes shown.</span></span><span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <p class="see-all"><a class="demo-link" href="guides.html">See all guides →</a></p>
+      </div></section>
+
+      <section class="sec" id="faq"><div class="wrap">
+        <div class="sec-head center"><span class="eyebrow">FAQ</span><h2>Questions and answers</h2></div>
+        <div class="faq" id="faq-home">
+          <details><summary>Why is it not in the Chrome Web Store or Play Store?</summary><div class="ans">SIDM is distributed directly from this site, so you load the extension yourself (Developer mode → Load unpacked) and install the Android APK from here. It takes about a minute, and updates are announced in the app.</div></details>
+          <details><summary>Do I need the Windows desktop program?</summary><div class="ans">No. The extension alone handles downloads and videos from most sites. The optional desktop program adds YouTube downloads, file sizes per quality, choosing a folder per video and up to 16-connection downloads for big files.</div></details>
+          <details><summary>Can it download from YouTube?</summary><div class="ans">Yes — with the free Windows desktop program on a computer, or directly in the Android app. Videos, Shorts and audio, in the quality you choose, with sizes shown before you start.</div></details>
+          <details><summary>Which videos won't work?</summary><div class="ans">Private or login-only videos need you to be signed in where SIDM can see them (for example in its built-in Android browser). DRM-protected streams from paid services cannot be saved.</div></details>
+          <details><summary>A site that used to work stopped working. What do I do?</summary><div class="ans">Sites change often. Update SIDM tools (Windows) or let the Android engine update itself, then try again. If it still fails, use Copy debug info and send it with a bug report.</div></details>
+          <details><summary>Does it work on Mac or Linux? What about iPhone?</summary><div class="ans">The browser extension works in Chrome, Edge and Brave. The desktop program is for Windows 10 and 11, and the phone app is for Android. A SIDM web app for iPhone is planned for later — there is no iPhone app yet.<p>On Mac and Linux the same extension ZIP works in Chrome, Chromium, Edge and Brave. For YouTube there, get the <a data-release="companion-macos-linux-zip" href="downloads/sidm-v0.5.2-companion-macos-linux.zip" download>Mac and Linux ZIP</a> (<span data-release="companion-macos-linux-size">29 KB</span>), extract it next to the extension, open Terminal in the <span class="mono">companion</span> folder and run <span class="mono">bash install.sh</span>. No sudo needed.</p></div></details>
+          <details><summary>Is it safe? How do I check my download?</summary><div class="ans"><p>SIDM has no account, no analytics and no ads, and the source code of every part is public. The <a href="privacy.html">privacy policy</a> explains each permission. To check a file, compare its SHA-256 with this list:</p><dl class="sums"><div><dt>Extension ZIP</dt><dd class="mono"><span data-release="extension-sha256">bcc71ccbf343ffd89f9b5e0688241a0eb4d38cd4b3564a85fc9b7d41d2470f30</span></dd></div><div><dt>SIDM Setup for Windows</dt><dd class="mono"><span data-release="companion-setup-sha256">3bee42c29c3057c4229597c1faff7e3d4a61af9e6571c50bf27021706ff8e769</span></dd></div><div><dt>Companion ZIP for Windows</dt><dd class="mono"><span data-release="companion-windows-sha256">9854e3dfa7d2bc9475a676d56cb41294b187ff9ba985cb561fcf24f19f48114e</span></dd></div><div><dt>Mac and Linux ZIP</dt><dd class="mono"><span data-release="companion-macos-linux-sha256">fff38204661e93a94fb79806599b8dcfd620d816560f8584d81f9abea57e5c57</span></dd></div><div><dt>Android APK</dt><dd class="mono"><span data-release="android-sha256">bd02de4d5d0f842ea0fc8a0b9a6e4e80ae0ff5123ca79ae0eeb63ec8f5b5a3de</span></dd></div><div><dt>Android APK, 32-bit</dt><dd class="mono"><span data-release="android-32bit-sha256">a96226a0be21599055e9fa55a0f438f9d61d77e76676f6c5cdda4df49e5020bc</span></dd></div></dl></div></details>
+        </div>
+      </div></section>
     </main>
 
-    <footer class="footer">
+    <section class="final" aria-label="Get SIDM">
+      <div class="wrap final-in">
+        <div><h2>Download smarter, starting today.</h2><p>Free for Chrome, Edge and Brave, Windows and Android. Install in about a minute.</p></div>
+        <div class="final-btns">
+          <a class="btn btn-w" href="#install">↓ Get SIDM</a>
+          <a class="btn btn-g" href="#android">▯ Android app</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-foot">
       <div class="wrap">
-        <div class="footer-cta">
+        <div class="f-grid">
           <div>
-            <p class="footer-cta-title">Download smarter, starting today.</p>
-            <p class="footer-cta-text">Free for Chrome, Edge and Brave, Windows and Android. Install in about a minute.</p>
+            <a class="logo" href="index.html" aria-label="SIDM home"><span class="logo-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg></span><span><b>SIDM</b><small>Smart Internet Download Manager</small></span></a>
+            <p class="f-about">Download Smarter. Faster. Better. A free download manager for your browser, your PC and your phone.</p>
+            <div class="f-trust"><span><i></i>No account</span><span><i></i>No ads</span><span><i></i>No tracking</span></div>
           </div>
-          <div class="footer-cta-actions">
-            <a class="btn btn-light" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Get SIDM</span></a>
-            <a class="btn btn-outline-light" href="#android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Android app</span></a>
-          </div>
-        </div>
-
-        <div class="footer-grid">
-          <div class="footer-about">
-            <a class="brand" href="index.html" aria-label="SIDM home">
-              <img src="assets/icon-32.png" alt="" width="32" height="32">
-              <span class="brand-text">
-                <span class="brand-name">SIDM</span>
-                <span class="brand-sub">Smart Internet Download Manager</span>
-              </span>
-            </a>
-            <p>Download Smarter. Faster. Better. A free download manager for your browser, your PC and your phone.</p>
-            <ul class="footer-badges">
-              <li>No account</li>
-              <li>No ads</li>
-              <li>No tracking</li>
-            </ul>
-          </div>
-          <nav class="footer-col" aria-labelledby="footer-products">
-            <h2 id="footer-products">Products</h2>
-            <ul>
-              <li><a href="#extension">Chrome extension</a></li>
-              <li><a href="#windows">Windows desktop program</a></li>
-              <li><a href="#android">Android app</a></li>
-              <li><a href="online-downloader.html">MP4 to MP3 converter</a></li>
-            </ul>
+          <nav aria-label="Products"><h2>Products</h2>
+            <a class="fl" href="#extension">Chrome extension</a>
+            <a class="fl" href="#windows">Windows desktop program</a>
+            <a class="fl" href="#android">Android app</a>
+            <a class="fl" href="online-downloader.html">MP4 to MP3 converter</a>
           </nav>
-          <nav class="footer-col" aria-labelledby="footer-help">
-            <h2 id="footer-help">Get started</h2>
-            <ul>
-              <li><a href="#install">Install the extension</a></li>
-              <li><a href="#windows">Set up YouTube on Windows</a></li>
-              <li><a href="#android">Install on Android</a></li>
-              <li><a href="#faq">Questions and answers</a></li>
-            </ul>
+          <nav aria-label="Get started"><h2>Get started</h2>
+            <a class="fl" href="#install">Install the extension</a>
+            <a class="fl" href="#windows">Set up YouTube on Windows</a>
+            <a class="fl" href="#android">Install on Android</a>
+            <a class="fl" href="#faq">Questions and answers</a>
           </nav>
-          <nav class="footer-col" aria-labelledby="footer-guides">
-            <h2 id="footer-guides">Guides</h2>
-            <ul>
-              <li><a href="download-facebook-videos.html">Facebook videos</a></li>
-              <li><a href="download-instagram-reels.html">Instagram reels</a></li>
-              <li><a href="download-tiktok-videos.html">TikTok videos</a></li>
-              <li><a href="download-youtube-videos.html">YouTube videos</a></li>
-              <li><a href="guides.html">All guides</a></li>
-            </ul>
+          <nav aria-label="Guides"><h2>Guides</h2>
+            <a class="fl" href="download-facebook-videos.html">Facebook videos</a>
+            <a class="fl" href="download-instagram-reels.html">Instagram reels</a>
+            <a class="fl" href="download-tiktok-videos.html">TikTok videos</a>
+            <a class="fl" href="download-youtube-videos.html">YouTube videos</a>
+            <a class="fl" href="guides.html">All guides</a>
           </nav>
-          <nav class="footer-col" aria-labelledby="footer-legal">
-            <h2 id="footer-legal">Legal</h2>
-            <ul>
-              <li><a href="privacy.html">Privacy policy</a></li>
-              <li><a href="terms.html">Terms of use</a></li>
-            </ul>
+          <nav aria-label="Legal"><h2>Legal</h2>
+            <a class="fl" href="privacy.html">Privacy policy</a>
+            <a class="fl" href="terms.html">Terms of use</a>
           </nav>
         </div>
-
-        <div class="footer-bottom">
-          <div class="fine-print">
-            <p>Video downloads are powered by <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> and <a href="https://ffmpeg.org/">ffmpeg</a>. Thank you to both projects.</p>
-            <p>Download only what you have the right to. SIDM is not affiliated with Facebook, X, YouTube or any other site it works with.</p>
-          </div>
-          <a class="to-top" href="#main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Back to top</span></a>
+        <div class="giant" aria-hidden="true">SIDM</div>
+        <div class="f-bottom">
+          <span>Video downloads are powered by <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> and <a href="https://ffmpeg.org/">ffmpeg</a>. Thank you to both projects.<br>Download only what you have the right to. SIDM is not affiliated with Facebook, X, YouTube or any other site it works with.</span>
+          <a class="top-btn" id="to-top" href="#top">↑ Back to top</a>
         </div>
       </div>
     </footer>

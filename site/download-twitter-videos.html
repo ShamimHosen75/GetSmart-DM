@@ -2,11 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>How to Download X (Twitter) Videos and GIFs (Free) | SIDM</title>
     <meta name="description" content="Download videos and GIFs from X (Twitter) posts to your PC or Android phone, free. Step-by-step with the SIDM extension for Chrome, Edge and Brave, and SIDM for Android.">
-    <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#5546f5">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#07060f">
     <!-- seo:start -->
     <link rel="canonical" href="https://sidm.online/download-twitter-videos">
     <meta property="og:type" content="article">
@@ -23,7 +23,10 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
     <link rel="apple-touch-icon" href="assets/icon-128.png">
+    <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/pages.css">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,52 +67,44 @@
   ]
 }
     </script>
+    <script src="assets/site.js" defer></script>
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
+    <canvas id="bg3d" aria-hidden="true"></canvas>
 
-    <header class="nav">
-      <div class="nav-bar">
-        <a class="brand" href="index.html" aria-label="SIDM home">
-          <img src="assets/icon-32.png" alt="" width="32" height="32">
-          <span class="brand-text">
-            <span class="brand-name">SIDM</span>
-            <span class="brand-sub">Smart Internet Download Manager</span>
-          </span>
+    <header class="site-head">
+      <div class="hbar">
+        <a class="logo" href="index.html" aria-label="SIDM home">
+          <span class="logo-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg></span>
+          <span><b>SIDM</b><small>Smart Internet Download Manager</small></span>
         </a>
-        <nav class="nav-main" aria-label="Main">
-          <ul class="nav-links">
-              <li><a href="index.html#extension"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg><span>Extension</span></a></li>
-              <li><a href="index.html#windows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Windows</span></a></li>
-              <li><a href="index.html#android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Android</span></a></li>
-              <li><a href="online-downloader.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>MP4 to MP3</span></a></li>
-              <li><a href="guides.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides</span></a></li>
-              <li><a href="index.html#faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/></svg><span>FAQ</span></a></li>
-          </ul>
+        <nav class="main-nav" aria-label="Main">
+          <a href="index.html#extension">Extension</a>
+          <a href="index.html#windows">Windows</a>
+          <a href="index.html#android">Android</a>
+          <a href="online-downloader.html">♪ MP4 to MP3</a>
+          <a href="guides.html">Guides</a>
+          <a href="index.html#faq">FAQ</a>
         </nav>
-        <div class="nav-end">
-          <span class="nav-free">Free</span>
-          <a class="btn btn-primary btn-small nav-cta" href="index.html#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download</span></a>
-          <details class="nav-menu">
-            <summary><span class="nav-menu-icon" aria-hidden="true"></span><span class="visually-hidden">Menu</span></summary>
-            <nav class="nav-menu-panel" aria-label="Menu">
-              <ul>
-                <li><a href="index.html#extension"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg><span>Extension</span></a></li>
-                <li><a href="index.html#windows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Windows</span></a></li>
-                <li><a href="index.html#android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Android</span></a></li>
-                <li><a href="online-downloader.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>MP4 to MP3</span></a></li>
-                <li><a href="guides.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Guides</span></a></li>
-                <li><a href="index.html#faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/></svg><span>FAQ</span></a></li>
-              </ul>
-              <p class="nav-menu-note">Free · No account · No tracking</p>
-            </nav>
-          </details>
-        </div>
+        <span class="free">FREE</span>
+        <a class="btn btn-p h-dl" href="index.html#install">↓ Download</a>
+        <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">☰</button>
       </div>
+      <nav class="mnav" id="mnav" aria-label="Menu">
+        <a href="index.html">Home</a>
+        <a href="index.html#extension">Extension</a>
+        <a href="index.html#windows">Windows</a>
+        <a href="index.html#android">Android</a>
+        <a href="online-downloader.html">♪ MP4 to MP3 Converter</a>
+        <a href="guides.html">Guides</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#install">↓ Download SIDM</a>
+      </nav>
     </header>
 
     <main id="main">
-      <article class="doc guide">
+      <article class="doc doc-guide">
         <header>
           <nav class="crumbs" aria-label="Breadcrumb">
             <ol>
@@ -195,19 +190,19 @@
         <div class="faq">
             <details>
               <summary>Can I download videos from X without signing in?</summary>
-              <div class="answer"><p>Often yes, but X shows some posts only to signed-in users. If you can't play it, SIDM can't save it.</p></div>
+              <div class="ans"><p>Often yes, but X shows some posts only to signed-in users. If you can't play it, SIDM can't save it.</p></div>
             </details>
             <details>
               <summary>What quality will I get?</summary>
-              <div class="answer"><p>The highest quality X serves for that video, or a smaller one you choose.</p></div>
+              <div class="ans"><p>The highest quality X serves for that video, or a smaller one you choose.</p></div>
             </details>
             <details>
               <summary>Can I save X videos on Android?</summary>
-              <div class="answer"><p>Yes. Share the post to SIDM for Android and pick a quality.</p></div>
+              <div class="ans"><p>Yes. Share the post to SIDM for Android and pick a quality.</p></div>
             </details>
             <details>
               <summary>Does SIDM post or like anything on my account?</summary>
-              <div class="answer"><p>No. It never interacts with your X account. It only downloads the video file.</p></div>
+              <div class="ans"><p>No. It never interacts with your X account. It only downloads the video file.</p></div>
             </details>
         </div>
 
@@ -217,8 +212,8 @@
             <p>For Chrome, Edge and Brave on your computer, and for Android phones. No account, no ads.</p>
           </div>
           <div class="guide-cta-actions">
-            <a class="btn btn-primary" href="index.html#download">Download for your computer</a>
-            <a class="btn btn-ghost" href="index.html#android">Get it for Android</a>
+            <a class="btn btn-p" href="index.html#install">↓ Download for your computer</a>
+            <a class="btn btn-g" href="index.html#android">▣ Get it for Android</a>
           </div>
         </div>
 
@@ -231,78 +226,52 @@
       </article>
     </main>
 
-    <footer class="footer">
+    <section class="final" aria-label="Get SIDM">
+      <div class="wrap final-in">
+        <div><h2>Download smarter, starting today.</h2><p>Free for Chrome, Edge and Brave, Windows and Android. Install in about a minute.</p></div>
+        <div class="final-btns">
+          <a class="btn btn-w" href="index.html#install">↓ Get SIDM</a>
+          <a class="btn btn-g" href="index.html#android">▯ Android app</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-foot">
       <div class="wrap">
-        <div class="footer-cta">
+        <div class="f-grid">
           <div>
-            <p class="footer-cta-title">Download smarter, starting today.</p>
-            <p class="footer-cta-text">Free for Chrome, Edge and Brave, Windows and Android. Install in about a minute.</p>
+            <a class="logo" href="index.html" aria-label="SIDM home"><span class="logo-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg></span><span><b>SIDM</b><small>Smart Internet Download Manager</small></span></a>
+            <p class="f-about">Download Smarter. Faster. Better. A free download manager for your browser, your PC and your phone.</p>
+            <div class="f-trust"><span><i></i>No account</span><span><i></i>No ads</span><span><i></i>No tracking</span></div>
           </div>
-          <div class="footer-cta-actions">
-            <a class="btn btn-light" href="index.html#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Get SIDM</span></a>
-            <a class="btn btn-outline-light" href="index.html#android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Android app</span></a>
-          </div>
-        </div>
-
-        <div class="footer-grid">
-          <div class="footer-about">
-            <a class="brand" href="index.html" aria-label="SIDM home">
-              <img src="assets/icon-32.png" alt="" width="32" height="32">
-              <span class="brand-text">
-                <span class="brand-name">SIDM</span>
-                <span class="brand-sub">Smart Internet Download Manager</span>
-              </span>
-            </a>
-            <p>Download Smarter. Faster. Better. A free download manager for your browser, your PC and your phone.</p>
-            <ul class="footer-badges">
-              <li>No account</li>
-              <li>No ads</li>
-              <li>No tracking</li>
-            </ul>
-          </div>
-          <nav class="footer-col" aria-labelledby="footer-products">
-            <h2 id="footer-products">Products</h2>
-            <ul>
-              <li><a href="index.html#extension">Chrome extension</a></li>
-              <li><a href="index.html#windows">Windows desktop program</a></li>
-              <li><a href="index.html#android">Android app</a></li>
-              <li><a href="online-downloader.html">MP4 to MP3 converter</a></li>
-            </ul>
+          <nav aria-label="Products"><h2>Products</h2>
+            <a class="fl" href="index.html#extension">Chrome extension</a>
+            <a class="fl" href="index.html#windows">Windows desktop program</a>
+            <a class="fl" href="index.html#android">Android app</a>
+            <a class="fl" href="online-downloader.html">MP4 to MP3 converter</a>
           </nav>
-          <nav class="footer-col" aria-labelledby="footer-help">
-            <h2 id="footer-help">Get started</h2>
-            <ul>
-              <li><a href="index.html#install">Install the extension</a></li>
-              <li><a href="index.html#windows">Set up YouTube on Windows</a></li>
-              <li><a href="index.html#android">Install on Android</a></li>
-              <li><a href="index.html#faq">Questions and answers</a></li>
-            </ul>
+          <nav aria-label="Get started"><h2>Get started</h2>
+            <a class="fl" href="index.html#install">Install the extension</a>
+            <a class="fl" href="index.html#windows">Set up YouTube on Windows</a>
+            <a class="fl" href="index.html#android">Install on Android</a>
+            <a class="fl" href="index.html#faq">Questions and answers</a>
           </nav>
-          <nav class="footer-col" aria-labelledby="footer-guides">
-            <h2 id="footer-guides">Guides</h2>
-            <ul>
-              <li><a href="download-facebook-videos.html">Facebook videos</a></li>
-              <li><a href="download-instagram-reels.html">Instagram reels</a></li>
-              <li><a href="download-tiktok-videos.html">TikTok videos</a></li>
-              <li><a href="download-youtube-videos.html">YouTube videos</a></li>
-              <li><a href="guides.html">All guides</a></li>
-            </ul>
+          <nav aria-label="Guides"><h2>Guides</h2>
+            <a class="fl" href="download-facebook-videos.html">Facebook videos</a>
+            <a class="fl" href="download-instagram-reels.html">Instagram reels</a>
+            <a class="fl" href="download-tiktok-videos.html">TikTok videos</a>
+            <a class="fl" href="download-youtube-videos.html">YouTube videos</a>
+            <a class="fl" href="guides.html">All guides</a>
           </nav>
-          <nav class="footer-col" aria-labelledby="footer-legal">
-            <h2 id="footer-legal">Legal</h2>
-            <ul>
-              <li><a href="privacy.html">Privacy policy</a></li>
-              <li><a href="terms.html">Terms of use</a></li>
-            </ul>
+          <nav aria-label="Legal"><h2>Legal</h2>
+            <a class="fl" href="privacy.html">Privacy policy</a>
+            <a class="fl" href="terms.html">Terms of use</a>
           </nav>
         </div>
-
-        <div class="footer-bottom">
-          <div class="fine-print">
-            <p>Video downloads are powered by <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> and <a href="https://ffmpeg.org/">ffmpeg</a>. Thank you to both projects.</p>
-            <p>Download only what you have the right to. SIDM is not affiliated with Facebook, X, YouTube or any other site it works with.</p>
-          </div>
-          <a class="to-top" href="#main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Back to top</span></a>
+        <div class="giant" aria-hidden="true">SIDM</div>
+        <div class="f-bottom">
+          <span>Video downloads are powered by <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> and <a href="https://ffmpeg.org/">ffmpeg</a>. Thank you to both projects.<br>Download only what you have the right to. SIDM is not affiliated with Facebook, X, YouTube or any other site it works with.</span>
+          <a class="top-btn" id="to-top" href="#top">↑ Back to top</a>
         </div>
       </div>
     </footer>

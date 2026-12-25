@@ -9,7 +9,7 @@ Packaging, release and test scripts. Python 3 standard library only, except the 
 | `bump.py` | `bump.py major\|minor\|patch\|x.y.z`: sets the version in `extension/manifest.json`, `companion/host.py`, `site/index.html`, and adds a dated `CHANGELOG.md` section. |
 | `test_release.py` | Tests for `release.py` and `bump.py` (works on a temporary copy). |
 | `test_host.py` | Tests `companion/host.py` over native messaging. Needs yt-dlp. |
-| `test_site.py` | QA for `site/` (popup screenshots, renders at 1280/390 px, link check, download link, HTML validation). Needs `pip install playwright pillow` and `python -m playwright install chromium`; `html5validator` optional. `--strict` fails if the ZIP the page links to is missing. |
+| `test_site.py` | QA for `site/` (renders at 1280/390 px, home page with motion on, link check, download link, HTML validation). Needs `pip install playwright` and `python -m playwright install chromium`; `html5validator` optional. `--strict` fails if the ZIP the page links to is missing. |
 | `deploy_site.md` | How to deploy `site/` to Vercel or GitHub Pages and point a custom domain. |
 | `extension_id.py` | Prints the fixed extension ID from the manifest key. |
 | `make_icons.py` | Regenerates the extension icons. |
