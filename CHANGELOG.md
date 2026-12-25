@@ -20,6 +20,7 @@ Add a new section with `python scripts/bump.py patch|minor|major`, then fill in 
 ### Website
 
 - New design on every page, built from the owner's design file (2026-12-25): 3D animated background, new hero, device picker, step-by-step demo, popup preview, Windows and Android sections, guide list and footer. The site is now dark only. Fonts and three.js are served from the site itself, so there are still no requests to other sites.
+- Stylesheet and script addresses carry a version, so a visitor never gets a new page with an old, cached stylesheet (this broke the look of the site right after the redesign went live).
 - MP4 to MP3: new converter panel with a sound wave, progress, 128 / 192 / 320 kbps buttons and "Try a demo file".
 - The home page's 0.5.2 extension ZIP is rebuilt with this fix (same version number, so the Android app's update check is not affected).
 

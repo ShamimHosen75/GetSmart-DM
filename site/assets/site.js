@@ -40,8 +40,8 @@
   function startBackdrop() {
     if (reduced || (navigator.connection && navigator.connection.saveData)) return;
     if (!window.WebGLRenderingContext) return;
-    addScript('assets/vendor/three.min.js')
-      .then(() => addScript('assets/backdrop.js'))
+    addScript('assets/vendor/three.min.js?v=0f496e83f2')
+      .then(() => addScript('assets/backdrop.js?v=737f4d1171'))
       .catch(() => {});
   }
   function whenIdle() {
