@@ -35,6 +35,10 @@ The download block in `index.html` is filled in by the release script through `d
 
 Until the first release the page shows placeholders (version 0.1.0, "size to be confirmed").
 
+## After changing a stylesheet or script
+
+Run `python scripts/stamp_assets.py`. It puts a version made from the file's content into its address (`assets/site.css?v=...`). Without it, browsers and Cloudflare keep serving the old file with the new page for hours, as happened on 2026-12-25. `test_site.py` fails if a version is out of date.
+
 ## Rebuilding three.min.js
 
 Only needed when `backdrop.js` starts to use another part of three.js, or for an update. In an empty folder outside the repo:

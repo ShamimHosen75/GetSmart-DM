@@ -526,7 +526,7 @@ async function decodeAudio(file) {
 
 function encodeMp3(audio, kbps, onProgress) {
   return new Promise((resolve, reject) => {
-    const worker = new Worker('assets/mp3-worker.js');
+    const worker = new Worker('assets/mp3-worker.js?v=52240af4e8');
     const channels = [];
     for (let c = 0; c < Math.min(2, audio.numberOfChannels); c += 1) channels.push(audio.getChannelData(c).slice());
     worker.onmessage = (e) => {

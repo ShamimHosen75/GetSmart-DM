@@ -16,7 +16,9 @@ What it does, in order:
      downloads/sidm-v<version>-<platform>.zip, matching #release-version.
      A missing ZIP is reported as EXPECTED-MISSING (the Step 4 release script
      creates it) and does not fail the run, unless --strict is given.
-  5. HTML validation with html5validator (needs Java) if it is installed;
+  5. Asset versions: every .css and .js address carries the version of the
+     current file (scripts/stamp_assets.py).
+  6. HTML validation with html5validator (needs Java) if it is installed;
      otherwise skipped.
 
 Needs: pip install playwright   then   python -m playwright install chromium
@@ -325,6 +327,13 @@ def validate_html():
 
 # ---------------------------------------------------------------------------
 
+def check_asset_versions():
+    """Changed CSS/JS must have a new address, or visitors get the old file from the cache."""
+    done = subprocess.run([sys.executable, str(ROOT / "scripts" / "stamp_assets.py"), "--check"],
+                          capture_output=True, text=True)
+    report("FAIL" if done.returncode else "PASS", "asset versions", (done.stdout + done.stderr).strip())
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--strict", action="store_true", help="fail if the release ZIP is missing")
@@ -340,6 +349,7 @@ def main():
             check_home(pw, kwargs, base_url)
         download_href = check_download(args.strict)
         check_links(base_url, download_href)
+        check_asset_versions()
         validate_html()
     finally:
         server.shutdown()
