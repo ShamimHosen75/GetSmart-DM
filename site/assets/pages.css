@@ -1,5 +1,10 @@
 /* Guides, privacy and terms: the text pages. Loaded after site.css. */
 
+/* Long text needs a calmer background than the home page. */
+#bg {
+  opacity: .34;
+}
+
 .doc,
 .doc-wide {
   --accent: var(--lav);
@@ -448,5 +453,5 @@ kbd {
 
 .doc-wide .rights-note {
   max-width: 820px;
-  margin: 48px auto 0;
+  margin: 48px 0 0;
 }

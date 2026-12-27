@@ -1,14 +1,14 @@
 # site/
 
-Static download website for SIDM. Plain HTML, CSS and JavaScript: no framework, no build step, no tracking, no external requests (fonts and three.js are in the repo). Built from the owner's design "SIDM Home and Converter Redesign" (2026-12-25), dark only.
+Static download website for SIDM. Plain HTML, CSS and JavaScript: no framework, no build step, no tracking, no external requests (fonts and three.js are in the repo). Built from the owner's design "SIDM Home and Converter Redesign" (second version, 2026-12-27), dark only.
 
 | File | What |
 |---|---|
-| `index.html` | Home: hero with the download, platform picker, How to use demo, extension / Windows / Android sections with install steps, guides, FAQ (with the SHA-256 checksums) |
-| `assets/home.css`, `assets/home.js` | Home page only: sections, animations, the picker, the demo steps, the popup preview, the Windows feature list, count-up numbers |
+| `index.html` | Home: hero with the download and the Extension / Desktop / Android preview, extension section with install steps, How it works, Windows, Android, 16 connections, guides, FAQ (with the SHA-256 checksums) |
+| `assets/home.css`, `assets/home.js` | Home page only: sections, live download rows, the hero preview, the demo steps and the download journey, the popup preview, the feature lists, the phone, the connections slider |
 | `online-downloader.html`, `assets/online.css`, `assets/online.js`, `assets/mp3-worker.js` | MP4 to MP3 converter (runs in the browser) and the hidden paste-a-link downloader. `assets/demo-video.mp4` is the "Try a demo file" video, made by us |
 | `assets/pages.css` | Guides, privacy and terms |
-| `assets/site.js`, `assets/backdrop.js` | Every page: phone menu, back to top, and the 3D background. three.js loads after the page is idle; it is not loaded with reduced motion, data saver or without WebGL |
+| `assets/site.js`, `assets/backdrop.js` | Every page: phone menu, back to top, and the 3D background. three.js loads after the page is idle; it is not loaded with data saver or without WebGL, and only drifts slowly with reduced motion |
 | `assets/vendor/three.min.js` | The parts of three.js the background uses (MIT) |
 | `assets/fonts/` | Sora, Manrope and JetBrains Mono, Latin subset (OFL, see `LICENSE.txt`) |
 | `guides.html` | Index of the how-to guides |

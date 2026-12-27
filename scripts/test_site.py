@@ -132,9 +132,13 @@ def check_home(pw, kwargs, base_url):
 
             page.goto(f"{base_url}/index.html")
 
-            page.click("[data-plat=windows] button")
-            expect(page.get_attribute("#device-stage", "data-active") == "windows",
-                   "the platform picker did not switch to Windows")
+            page.click("[data-mode=desktop]")
+            expect(page.is_visible("#stageDesktop") and page.is_hidden("#stageBrowser"),
+                   "the hero preview did not switch to Desktop")
+            page.click("[data-mode=android]")
+            expect(page.get_attribute("#stage", "data-mode") == "android"
+                   and page.is_visible("#stageBrowser"),
+                   "the hero preview did not switch to Android")
 
             def demo_at(step):
                 return (f"s{step}" in page.get_attribute("#demo-screen", "class").split()
@@ -160,6 +164,20 @@ def check_home(pw, kwargs, base_url):
                 button.click()
                 pane = page.locator(f"[data-pane='{button.get_attribute('data-win')}']")
                 expect(pane.is_visible(), f"Windows feature {button.get_attribute('data-win')} shows nothing")
+
+            page.click("#pipeBtn")
+            try:
+                page.wait_for_function(
+                    "document.getElementById('pipeStatus').textContent.startsWith('Saved')", timeout=10_000)
+            except Exception:  # noqa: BLE001
+                problems.append("the download journey did not finish")
+            page.fill("#connRange", "1")
+            expect(page.text_content("#connOut") == "1 lane" and page.text_content("#speedOut") == "3.2 MB/s",
+                   "the connections slider did not update its numbers")
+            for button in page.locator("[data-scr]").all():
+                button.click()
+                expect(page.is_visible(f"#scr-{button.get_attribute('data-scr')}"),
+                       f"phone tab {button.get_attribute('data-scr')} shows nothing")
 
             if width < 900:
                 page.evaluate("scrollTo(0, 0)")
