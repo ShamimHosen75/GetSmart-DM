@@ -27,7 +27,8 @@
   });
 
   // The 3D background waits until the page has loaded, so it never delays the
-  // text. Off with "reduce motion", with data saver and without WebGL.
+  // text. Off with data saver and without WebGL; with "reduce motion" it
+  // only drifts slowly.
   function addScript(src) {
     return new Promise((resolve, reject) => {
       const s = document.createElement('script');
@@ -38,10 +39,10 @@
     });
   }
   function startBackdrop() {
-    if (reduced || (navigator.connection && navigator.connection.saveData)) return;
+    if (navigator.connection && navigator.connection.saveData) return;
     if (!window.WebGLRenderingContext) return;
-    addScript('assets/vendor/three.min.js?v=0f496e83f2')
-      .then(() => addScript('assets/backdrop.js?v=737f4d1171'))
+    addScript('assets/vendor/three.min.js?v=d79b84ef52')
+      .then(() => addScript('assets/backdrop.js?v=be3117cb0a'))
       .catch(() => {});
   }
   function whenIdle() {

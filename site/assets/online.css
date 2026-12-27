@@ -1,157 +1,86 @@
-/* MP4 to MP3 page (online-downloader.html). Loaded after site.css. */
+/* MP4 to MP3 page (online-downloader.html). Loaded after site.css. From the owner's
+   design file of 2026-12-27; the paste-a-link part below is ours. */
+
+/* ---------- Converter ---------- */
 
 .conv-hero {
-  position: relative;
-  padding: 84px 0 70px;
-  text-align: center;
-  overflow: hidden;
-}
-
-.conv-hero::before {
-  content: "";
-  position: absolute;
-  inset: -30% -10% auto;
-  height: 700px;
-  background: radial-gradient(540px 360px at 22% 25%,rgba(124,107,255,.28),transparent 65%),radial-gradient(520px 340px at 82% 20%,rgba(255,138,122,.15),transparent 65%);
-  pointer-events: none;
-}
-
-.conv-hero .wrap {
-  position: relative;
+  padding: 64px 0 30px;
 }
 
 .conv-hero h1 {
-  font-size: clamp(42px,6.4vw,74px);
-  font-weight: 800;
+  font-size: clamp(32px,4.6vw,52px);
+  margin: 14px 0;
 }
 
-.conv-hero .sub {
+.conv-hero .lede {
   color: var(--mut);
-  font-size: 18.5px;
-  max-width: 620px;
-  margin: 20px auto 0;
+  font-size: 16.5px;
+  max-width: 560px;
 }
 
-.conv-box {
+.conv-panel {
   max-width: 880px;
-  margin: 46px auto 0;
-  background: linear-gradient(180deg,rgba(26,22,52,.9),rgba(15,13,32,.95));
-  border: 1px solid var(--line2);
-  border-radius: 28px;
-  padding: 26px;
-  box-shadow: 0 40px 90px rgba(0,0,0,.5);
-  text-align: left;
+  margin-top: 36px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  padding: 22px;
+  backdrop-filter: blur(8px);
 }
 
 .drop {
-  border: 1.8px dashed rgba(184,173,255,.45);
-  border-radius: 20px;
-  padding: 38px 24px;
+  border: 1.8px dashed rgba(184,173,255,.4);
+  border-radius: 14px;
+  padding: 34px 22px;
   text-align: center;
-  transition: .25s;
+  transition: .2s;
   cursor: pointer;
-  background: rgba(139,124,255,.05);
+  background: rgba(139,124,255,.04);
 }
 
 .drop:hover,
 .drop.over {
   border-color: var(--vio);
-  background: rgba(139,124,255,.12);
+  background: rgba(139,124,255,.1);
 }
 
 .drop .up {
-  width: 60px;
-  height: 60px;
-  margin: 0 auto 16px;
-  border-radius: 19px;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 13px;
+  border-radius: 14px;
   background: linear-gradient(150deg,#7c6bff,#b45cff);
   display: grid;
   place-items: center;
   color: #fff;
-  box-shadow: 0 14px 34px rgba(139,124,255,.45);
-}
-
-.drop b,
-.drop .up,
-.drop .dnote,
-.drop .fname {
-  display: block;
-}
-
-.drop .up {
-  display: grid;
 }
 
 .drop b {
   font-family: Sora;
-  font-size: 18px;
+  font-size: 16.5px;
   display: block;
 }
 
 .drop .dnote {
   color: var(--mut);
-  font-size: 14px;
-  margin-top: 5px;
+  font-size: 13.5px;
+  margin-top: 4px;
 }
 
 .drop .fname {
   color: var(--mint);
   font-family: "JetBrains Mono",monospace;
-  font-size: 13px;
-  margin-top: 10px;
+  font-size: 12.5px;
+  margin-top: 9px;
   word-break: break-all;
-}
-
-.conv-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  align-items: center;
-  margin-top: 20px;
-}
-
-.bitrate {
-  display: flex;
-  background: rgba(184,173,255,.07);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 4px;
-}
-
-.bitrate button {
-  border: none;
-  background: none;
-  color: var(--mut);
-  font-weight: 800;
-  font-size: 14px;
-  padding: 10px 18px;
-  border-radius: 999px;
-}
-
-.bitrate button.on {
-  background: var(--vio);
-  color: #fff;
-}
-
-.conv-row .lbl {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--dim);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.conv-row .btn {
-  margin-left: auto;
-  padding: 15px 30px;
 }
 
 .wave {
   display: none;
   align-items: center;
   gap: 3px;
-  height: 64px;
-  margin-top: 22px;
+  height: 56px;
+  margin-top: 20px;
   padding: 0 4px;
 }
 
@@ -169,7 +98,7 @@
 
 .conv-prog {
   display: none;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 
 .conv-prog.show {
@@ -177,29 +106,55 @@
 }
 
 .conv-prog .segs i {
-  height: 10px;
+  height: 9px;
+}
+
+.conv-prog .segs i.done {
+  background: linear-gradient(90deg,#2bbd84,var(--mint));
 }
 
 .conv-status {
   display: flex;
   justify-content: space-between;
-  font-size: 13.5px;
+  gap: 14px;
+  font-size: 13px;
   color: var(--mut);
   margin-top: 8px;
 }
 
 .conv-status b {
   color: var(--ink);
+  font-family: "JetBrains Mono",monospace;
+  font-size: 12.5px;
+}
+
+.conv-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.conv-row .lbl {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--dim);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.conv-row .btn {
+  margin-left: auto;
 }
 
 .privacy {
   display: flex;
-  justify-content: center;
   gap: 9px;
   align-items: center;
   color: var(--mut);
-  font-size: 14px;
-  margin-top: 22px;
+  font-size: 13.5px;
+  margin-top: 20px;
 }
 
 .privacy svg {
@@ -207,28 +162,57 @@
   flex: none;
 }
 
-.feat-strip {
+.featrows {
+  border-top: 1px solid var(--line);
+  margin-top: 44px;
   display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 16px;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 48px;
+}
+
+.featrow {
+  padding: 16px 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.featrow b {
+  font-family: Sora;
+  font-size: 14.5px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.featrow b i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--grad);
+  flex: none;
+}
+
+.featrow p {
+  color: var(--mut);
+  font-size: 13.5px;
+  margin-top: 3px;
+  padding-left: 16px;
 }
 
 .cross {
-  max-width: 880px;
-  margin: 56px auto 0;
-  background: linear-gradient(120deg,rgba(124,107,255,.22),rgba(255,122,198,.12));
-  border: 1px solid rgba(139,124,255,.45);
-  border-radius: 24px;
-  padding: 30px 32px;
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 18px;
   align-items: center;
   justify-content: space-between;
+  border: 1px solid var(--line2);
+  border-radius: 16px;
+  padding: 24px 26px;
+  background: linear-gradient(100deg,rgba(124,107,255,.14),rgba(255,122,198,.07));
+  margin-top: 44px;
 }
 
 .cross p {
-  font-size: 17px;
+  font-size: 15px;
   max-width: 520px;
 }
 
@@ -236,72 +220,34 @@
   font-family: Sora;
 }
 
-@media (max-width: 1020px) {
-  .feat-strip {
-    grid-template-columns: 1fr 1fr;
+@media (max-width: 900px) {
+  .featrows {
+    grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 620px) {
-  .feat-strip {
-    grid-template-columns: 1fr;
-  }
-
+@media (max-width: 540px) {
   .conv-row .btn {
     margin-left: 0;
     width: 100%;
     justify-content: center;
   }
-
-  .bitrate {
-    width: 100%;
-  }
-
-  .bitrate button {
-    flex: 1;
-  }
 }
 
-.conv-hero::before {
-  opacity: .55;
-}
-
-.grid3 {
-  position: relative;
-}
-
-.grid3 .card {
-  background: none;
-  border: none;
-}
-
-.feat-strip {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.feat-strip .card {
-  background: none;
-  border: none;
-  border-radius: 0;
-  padding: 26px 20px;
-}
-
-.feat-strip .card+.card {
-  border-left: 1px solid var(--line);
-}
-
-@media (max-width: 620px) {
-  .feat-strip .card+.card {
-    border-left: none;
-    border-top: 1px solid var(--line);
-  }
-}
-
+/* ---------- Real converter states ---------- */
 
 .drop {
   display: block;
   position: relative;
+}
+
+.drop .up {
+  display: grid;
+}
+
+.drop .dnote,
+.drop .fname {
+  display: block;
 }
 
 .drop:focus-within {
@@ -309,32 +255,8 @@
   outline-offset: 3px;
 }
 
-.drop .fname:empty {
-  margin-top: 10px;
-}
-
-.wave i.live {
-  transition: none;
-}
-
-.conv-status .is-error {
-  color: #ffbe50;
-}
-
-.how {
-  text-align: center;
-}
-
-#main .how {
-  padding: 38px 28px;
-}
-
-.how .icon {
-  margin: 0 auto;
-  width: 60px;
-  height: 60px;
-  border-radius: 19px;
-  font-size: 22px;
+#mp3-status.is-error {
+  color: #ffb3a8;
 }
 
 /* ---------- Paste a link: hidden until the SIDM Online service runs (online/README.md) ---------- */

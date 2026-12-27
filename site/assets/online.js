@@ -408,7 +408,7 @@ let lastUrl = null;
 for (let i = 0; i < SEGMENTS; i += 1) segs.append(el('i'));
 for (let i = 0; i < 56; i += 1) {
   const bar = el('i');
-  bar.style.height = `${14 + Math.round(Math.abs(Math.sin(i * 1.7)) * 44)}px`;
+  bar.style.height = `${14 + Math.round(Math.abs(Math.sin(i * 1.7)) * 40)}px`;
   wave.append(bar);
 }
 
@@ -421,12 +421,13 @@ function say(message, isError = false) {
 function showProgress(percent) {
   const filled = Math.round(((percent || 0) / 100) * SEGMENTS);
   [...segs.children].forEach((seg, i) => {
-    const last = i === filled - 1 && percent < 100;
-    seg.className = i < filled ? (last ? 'a' : 'f') : '';
+    if (i >= filled) seg.className = '';
+    else if (percent === 100) seg.className = 'done';
+    else seg.className = i === filled - 1 ? 'a' : 'f';
   });
   mp3Percent.textContent = percent === null ? '' : `${Math.round(percent)}%`;
   [...wave.children].forEach((bar, i) => {
-    if (percent !== null) bar.style.height = `${12 + Math.round(Math.abs(Math.sin(i * 1.7 + percent / 9)) * 48)}px`;
+    if (percent !== null) bar.style.height = `${12 + Math.round(Math.abs(Math.sin(i * 1.7 + percent / 9)) * 44)}px`;
   });
 }
 
@@ -447,7 +448,7 @@ function chooseFile(file) {
   if (converting || !file) return;
   chosen = file;
   mp3Title.textContent = 'Video ready to convert';
-  $('mp3-name').textContent = `▣ ${file.name} · ${formatSize(file.size)}`;
+  $('mp3-name').textContent = `${file.name} · ${formatSize(file.size)}`;
   wave.classList.add('show');
   $('mp3-progress').classList.add('show');
   ready();
@@ -584,6 +585,6 @@ mp3Form.addEventListener('submit', async (e) => {
     say(err.message, true);
   } finally {
     converting = false;
-    mp3Go.textContent = '♪ Convert to MP3';
+    mp3Go.textContent = 'Convert to MP3';
   }
 });

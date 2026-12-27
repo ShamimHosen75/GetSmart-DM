@@ -25,41 +25,37 @@
     <link rel="apple-touch-icon" href="assets/icon-128.png">
     <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/site.css?v=5392fa95b7">
-    <link rel="stylesheet" href="assets/pages.css?v=60dfd4f668">
-    <script src="assets/site.js?v=0f2c8cd48f" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=6c7d8c8d22">
+    <link rel="stylesheet" href="assets/pages.css?v=ddd67cc924">
+    <script src="assets/site.js?v=3457f8a54a" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
-    <canvas id="bg3d" aria-hidden="true"></canvas>
-
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="pagewrap">
     <header class="site-head">
       <div class="hbar">
         <a class="logo" href="index.html" aria-label="SIDM home">
-          <span class="logo-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg></span>
-          <span><b>SIDM</b><small>Smart Internet Download Manager</small></span>
+          <span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg></span>
+          <span><b>SIDM</b><small>Download Manager</small></span>
         </a>
-        <nav class="main-nav" aria-label="Main">
+        <nav class="main" aria-label="Main">
           <a href="index.html#extension">Extension</a>
           <a href="index.html#windows">Windows</a>
           <a href="index.html#android">Android</a>
-          <a href="online-downloader.html">♪ MP4 to MP3</a>
+          <a href="online-downloader.html">MP4 to MP3</a>
           <a href="guides.html">Guides</a>
           <a href="index.html#faq">FAQ</a>
         </nav>
-        <span class="free">FREE</span>
-        <a class="btn btn-p h-dl" href="index.html#install">↓ Download</a>
-        <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">☰</button>
+        <a class="btn btn-p" href="index.html#install">Get SIDM free</a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" type="button" aria-controls="mnav">☰</button>
       </div>
       <nav class="mnav" id="mnav" aria-label="Menu">
-        <a href="index.html">Home</a>
-        <a href="index.html#extension">Extension</a>
-        <a href="index.html#windows">Windows</a>
-        <a href="index.html#android">Android</a>
-        <a href="online-downloader.html">♪ MP4 to MP3 Converter</a>
-        <a href="guides.html">Guides</a>
-        <a href="index.html#faq">FAQ</a>
-        <a href="index.html#install">↓ Download SIDM</a>
+        <a href="index.html">Home</a><a href="index.html#extension">Extension</a>
+        <a href="index.html#windows">Windows</a><a href="index.html#android">Android</a>
+        <a href="online-downloader.html">MP4 to MP3 Converter</a><a href="guides.html">Guides</a>
+        <a href="index.html#faq">FAQ</a><a href="index.html#install">Get SIDM free</a>
       </nav>
     </header>
 
@@ -104,54 +100,52 @@
       </article>
     </main>
 
-    <section class="final" aria-label="Get SIDM">
-      <div class="wrap final-in">
-        <div><h2>Download smarter, starting today.</h2><p>Free for Chrome, Edge and Brave, Windows and Android. Install in about a minute.</p></div>
-        <div class="final-btns">
-          <a class="btn btn-w" href="index.html#install">↓ Get SIDM</a>
-          <a class="btn btn-g" href="index.html#android">▯ Android app</a>
-        </div>
-      </div>
-    </section>
-
     <footer class="site-foot">
+      <div class="foot-cta-band"><div class="wrap foot-cta">
+          <div><h2>Download smarter, starting today.</h2>
+            <p>Free for Chrome, Edge and Brave, Windows and Android. Install in about a minute.</p></div>
+          <div class="foot-cta-btns">
+            <a class="btn btn-white" href="index.html#install">↓ Get SIDM</a>
+            <a class="btn btn-outline" href="index.html#android">Android app</a>
+          </div>
+      </div></div>
       <div class="wrap">
-        <div class="f-grid">
+        <div class="foot-groups">
           <div>
-            <a class="logo" href="index.html" aria-label="SIDM home"><span class="logo-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg></span><span><b>SIDM</b><small>Smart Internet Download Manager</small></span></a>
+            <a class="logo f-brand" href="index.html"><span class="logo-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg></span><span><b>SIDM</b><small>Smart Internet Download Manager</small></span></a>
             <p class="f-about">Download Smarter. Faster. Better. A free download manager for your browser, your PC and your phone.</p>
             <div class="f-trust"><span><i></i>No account</span><span><i></i>No ads</span><span><i></i>No tracking</span></div>
           </div>
-          <nav aria-label="Products"><h2>Products</h2>
+          <div><h2>Products</h2>
             <a class="fl" href="index.html#extension">Chrome extension</a>
             <a class="fl" href="index.html#windows">Windows desktop program</a>
             <a class="fl" href="index.html#android">Android app</a>
             <a class="fl" href="online-downloader.html">MP4 to MP3 converter</a>
-          </nav>
-          <nav aria-label="Get started"><h2>Get started</h2>
+          </div>
+          <div><h2>Get started</h2>
             <a class="fl" href="index.html#install">Install the extension</a>
             <a class="fl" href="index.html#windows">Set up YouTube on Windows</a>
             <a class="fl" href="index.html#android">Install on Android</a>
             <a class="fl" href="index.html#faq">Questions and answers</a>
-          </nav>
-          <nav aria-label="Guides"><h2>Guides</h2>
+          </div>
+          <div><h2>Guides</h2>
             <a class="fl" href="download-facebook-videos.html">Facebook videos</a>
             <a class="fl" href="download-instagram-reels.html">Instagram reels</a>
             <a class="fl" href="download-tiktok-videos.html">TikTok videos</a>
             <a class="fl" href="download-youtube-videos.html">YouTube videos</a>
             <a class="fl" href="guides.html">All guides</a>
-          </nav>
-          <nav aria-label="Legal"><h2>Legal</h2>
+          </div>
+          <div><h2>Legal</h2>
             <a class="fl" href="privacy.html">Privacy policy</a>
             <a class="fl" href="terms.html">Terms of use</a>
-          </nav>
+          </div>
         </div>
-        <div class="giant" aria-hidden="true">SIDM</div>
+        <div class="wordmark-wrap" aria-hidden="true"><div class="wordmark">SIDM</div><div class="horizon"></div></div>
         <div class="f-bottom">
-          <span>Video downloads are powered by <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> and <a href="https://ffmpeg.org/">ffmpeg</a>. Thank you to both projects.<br>Download only what you have the right to. SIDM is not affiliated with Facebook, X, YouTube or any other site it works with.</span>
+          <p class="f-credit">Video downloads are powered by <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> and <a href="https://ffmpeg.org/">ffmpeg</a>. Thank you to both projects.<br>Download only what you have the right to. SIDM is not affiliated with Facebook, X, YouTube or any other site it works with.</p>
           <a class="top-btn" id="to-top" href="#top">↑ Back to top</a>
         </div>
-      </div>
-    </footer>
+    </div></footer>
+    </div>
   </body>
 </html>

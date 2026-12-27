@@ -14,15 +14,16 @@
 - [ ] Tab key: "Skip to content" appears first; every link and FAQ question shows a visible focus ring.
 - [ ] **Download for your computer** saves `sidm-v<version>-extension.zip` and moves to the install steps; version and size match the real file, and so do the checksums in the FAQ "Is it safe?".
 - [ ] The install section has 2 steps and no install.bat step; the optional companion links point at `sidm-v<version>-companion-windows.zip` and (FAQ) `sidm-v<version>-companion-macos-linux.zip`.
-- [ ] 3D background: streams move behind the page and follow the scroll, text stays readable, scrolling is smooth.
+- [ ] 3D background: lanes of light move behind the page and follow the scroll, text stays readable, scrolling is smooth.
 - [ ] The site is dark only: it looks the same with Windows in light and dark mode.
 - [ ] Narrow the window to 390 px: single column, nav links hidden, Download button still visible, no sideways scroll.
 - [ ] FAQ items open and close with mouse, Enter and Space.
 - [ ] Footer links Privacy and Terms work; yt-dlp and ffmpeg links open their sites.
 - [ ] Privacy and Terms pages: nav links go back to the right sections of the home page.
-- [ ] Home hero: the demo window loops (play, Download, quality menu, Saved); numbers count up once.
-- [ ] How to use: the four steps, the play button, Download on the video and "Try it" move the demo; Extension / Windows / Android restart it. The device picker, the popup light / dark buttons and the Windows feature list switch.
-- [ ] Turn on "Reduce motion" (Windows: Settings > Accessibility > Visual effects > Animation effects off): loops and the 3D background are off, everything is visible, the demo still works by click.
+- [ ] Home hero: Extension / Desktop / Android switch the preview; speeds and progress of the download rows move; the site names scroll by.
+- [ ] How it works: the four steps, the play button, Download on the video and "Try it" move the demo; Extension / Windows / Android restart it. "Play the journey" runs to "Saved". The popup light / dark buttons and the feature lists switch.
+- [ ] Android: the phone's tabs, quality buttons, switches and Download button react. 16 connections: the slider changes the lanes, speed and time.
+- [ ] Turn on "Reduce motion" (Windows: Settings > Accessibility > Visual effects > Animation effects off): the download rows and site names stand still, the 3D background only drifts slowly, everything is visible, the demo still works by click.
 - [ ] On a phone: the hero, the demo and the tabs fit without sideways scrolling and scroll smoothly.
 - [ ] Guides: every guide page opens from the home Guides section, the nav and the footer; breadcrumbs, "More guides" cards and the Download buttons work.
 - [ ] Each guide keeps the "Download only what you have the right to" note and makes no DRM claims.
